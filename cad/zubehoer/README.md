@@ -14,6 +14,11 @@ Kreuzzapfen.
 | `MF26-Vorlage-Kreuzloch.stl` | Tinkercad-Vorlage: Kreuzloch für das eigene Zubehör |
 | `MF26-Vorlage-Kreuzzapfen.stl` | Tinkercad-Vorlage: gedruckter Kreuzzapfen |
 | `MF26-Zubehoer-Kit.sc` | SolidCraft-Datei mit allem; Maße als Parameter (`Spiel`, `Untermass`) |
+| `MF26-Beispiel-Hasenohren.stl` | 2 Ohren mit Zapfen, flach drucken |
+| `MF26-Beispiel-Brille.stl` | Brille, steckt vorne in den zwei Löchern neben dem Display |
+| `MF26-Beispiel-Kupplung.stl` | Haken für hinten, auf der Seite liegend drucken |
+| `MF26-Beispiel-Antenne.stl` | Antenne mit Kreuzloch, oben in die Mitte, mit LEGO-Achse 2L |
+| `MF26-Zubehoer-Beispiele.sc` | SolidCraft-Datei der Beispiele |
 
 ## In Tinkercad
 
@@ -50,5 +55,6 @@ und Unterteil.
 | Wo | Für | Tiefe |
 |---|---|---|
 | Oberteil, oben auf der Kuppel, links und rechts | Ohren, Hörner | 8 mm |
+| Oberteil, oben in der Mitte | Antenne, LEGO-Teile | 8 mm |
 | Oberteil, vorne links und rechts neben dem Display | Brille, Schnurrbart, Arme | 8 mm |
 | Unterteil, hinten in der Spitze | Anhängerkupplung | 5 mm (dahinter sitzt die Schraube) |
