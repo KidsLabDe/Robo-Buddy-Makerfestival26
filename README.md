@@ -74,6 +74,33 @@ WLAN-Präfix und Passwort stehen in `src/config.h`. Das Passwort ist nicht
 geheim, der QR-Code zeigt es jedem, der vor dem Roboter steht. Es verhindert
 nur, dass fremde Handys versehentlich beitreten.
 
+## Akku und Powerboard
+
+Die Firmware ist für das **Powerboard Rev 0.2** mit dem **Waveshare
+ESP32-C6-Zero** geschrieben (Unterlagen in `hardware/powerboard/`). Die
+Belegung steht in `src/config.h`:
+
+| Was | Anschluss | GPIO |
+|---|---|---|
+| Rad links / rechts | Servo 2 / Servo 1 | 18 / 19 |
+| 5-V-Servoschiene ein | – | 15 |
+| Display SCL, SDA, DC, CS, RST | J4 | 4, 5, 20, 21, 3 |
+| Akku-Messchip INA226 (0x45) | I²C | SDA 14, SCL 22 |
+
+Dreht der Roboter, wenn er geradeaus fahren soll, sind die Räder andersherum
+eingesteckt: Servo-Stecker tauschen oder `PIN_SERVO_LEFT`/`PIN_SERVO_RIGHT`
+tauschen.
+
+- Die Räder drehen sich **nur mit eingestecktem Akku**, auch an USB. Die
+  Firmware schaltet die 5-V-Schiene nur ein, solange gefahren wird.
+- Anfahren und Bremsen laufen über 200 ms, das hält die Stromspitzen klein.
+- Die Steuerseite zeigt oben rechts den Akkustand, `GET /api/battery` liefert
+  Spannung, Strom (positiv = lädt), Ladestand und Warnungen.
+- Unter 3,6 V warnt die Seite. Bleibt die Spannung 5 Sekunden unter 3,5 V
+  (beim Fahren 3,3 V), bleiben die Räder stehen. Ohne USB zeigt das Display
+  „Akku leer“, dann schläft der Roboter und prüft stündlich erneut. An USB
+  bleibt er wach und fährt wieder, sobald der Akku über 3,7 V ist.
+
 ## Aufbau
 
 <p align="center">

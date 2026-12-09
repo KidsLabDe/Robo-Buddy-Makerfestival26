@@ -3,10 +3,13 @@
 //   * GC9A01 round display showing an animated face
 //   * driven from a web page (virtual joystick / arrow keys) over a websocket
 //   * standalone: opens its own WiFi, no server and no other network needed
+//   * battery powered through the powerboard: 5 V servo rail switched by the
+//     firmware, cell voltage and current from an INA226
 
 #include <Arduino.h>
 #include <WiFi.h>
 #include <esp_mac.h>
+#include <esp_sleep.h>
 #include <Preferences.h>
 #include <ESPAsyncWebServer.h>
 #include <AsyncJson.h>
@@ -17,6 +20,7 @@
 #include "face.h"
 #include "webpage.h"
 #include "apidocs.h"
+#include "battery.h"
 
 // ------------------------------------------------------------------ display --
 static Arduino_DataBus *bus = new Arduino_ESP32SPI(
@@ -39,6 +43,9 @@ static volatile uint32_t lastCmdMs = 0;
 static Preferences prefs;
 static bool servosLive = false;
 static uint32_t movingSinceIdleMs = 0;
+static float wheelL = 0, wheelR = 0;  // where the ramp currently is, -1..1
+static uint32_t lastApplyMs = 0;
+static bool driveLocked = false;      // battery empty: the wheels stay still
 
 static const int SERVO_RES_BITS = 16;
 
@@ -48,16 +55,38 @@ static void servoWriteUs(uint8_t pin, int us) {
   ledcWrite(pin, duty);
 }
 
+// The servos only get power while the boost on the powerboard runs. Off
+// whenever they rest: saves the battery, and lets the cell charge without load
+// so the charger sees a clean end of charge.
+static bool servoRailOn = false;
+
+static void servoPower(bool on) {
+  if (on == servoRailOn) return;
+  servoRailOn = on;
+  digitalWrite(PIN_SERVO_EN, on ? HIGH : LOW);
+  if (on) delay(SERVO_EN_SETTLE_MS);  // otherwise the first pulses go nowhere
+}
+
 static void servosDetach() {
   ledcWrite(PIN_SERVO_LEFT, 0);
   ledcWrite(PIN_SERVO_RIGHT, 0);
+  servoPower(false);
   servosLive = false;
+  wheelL = wheelR = 0;
 }
 
 static void driveSetup() {
+  pinMode(PIN_SERVO_EN, OUTPUT);
+  digitalWrite(PIN_SERVO_EN, LOW);
   ledcAttach(PIN_SERVO_LEFT, 50, SERVO_RES_BITS);
   ledcAttach(PIN_SERVO_RIGHT, 50, SERVO_RES_BITS);
   servosDetach();
+}
+
+// Move `cur` towards `target` by at most `step`.
+static float approach(float cur, float target, float step) {
+  if (target > cur) return min(target, cur + step);
+  return max(target, cur - step);
 }
 
 // Mix a joystick vector into two wheel speeds and push them to the servos.
@@ -72,27 +101,77 @@ static void driveApply(float turn, float fwd, float scale) {
 
   if (fabsf(l) < 0.04f) l = 0;
   if (fabsf(r) < 0.04f) r = 0;
+  if (driveLocked) l = r = 0;
 
   uint32_t now = millis();
+  // Ramp instead of jumping: starting both servos at once from standstill is
+  // the biggest current peak, and it can trip the cell protection.
+  float step = (now - lastApplyMs) / (float)SERVO_RAMP_MS;
+  lastApplyMs = now;
+
   if (l == 0 && r == 0) {
+    if (!servosLive) return;  // nothing to do and nothing to stop
     // let the servos rest once they have had time to actually stop
     if (movingSinceIdleMs == 0) movingSinceIdleMs = now;
     if (now - movingSinceIdleMs > SERVO_IDLE_MS) {
-      if (servosLive) servosDetach();
+      servosDetach();
       return;  // stay quiet until there is something to do again
     }
   } else {
     movingSinceIdleMs = 0;
   }
 
-  if (SERVO_LEFT_INVERT) l = -l;
-  if (SERVO_RIGHT_INVERT) r = -r;
+  if (!servosLive) {
+    servoPower(true);
+    wheelL = wheelR = 0;
+  }
+  wheelL = approach(wheelL, l, step);
+  wheelR = approach(wheelR, r, step);
+
+  float outL = SERVO_LEFT_INVERT ? -wheelL : wheelL;
+  float outR = SERVO_RIGHT_INVERT ? -wheelR : wheelR;
 
   servoWriteUs(PIN_SERVO_LEFT,
-               SERVO_NEUTRAL_US + trimLeft + (int)(l * SERVO_SPAN_US));
+               SERVO_NEUTRAL_US + trimLeft + (int)(outL * SERVO_SPAN_US));
   servoWriteUs(PIN_SERVO_RIGHT,
-               SERVO_NEUTRAL_US + trimRight + (int)(r * SERVO_SPAN_US));
+               SERVO_NEUTRAL_US + trimRight + (int)(outR * SERVO_SPAN_US));
   servosLive = true;
+}
+
+// ------------------------------------------------------------------ battery --
+static void batteryToJson(const BatteryState &b, JsonObject o) {
+  o["present"] = b.present;
+  o["cell"] = b.cell;
+  o["volts"] = roundf(b.volts * 100) / 100;
+  o["milliamps"] = b.milliamps;
+  o["charging"] = b.charging;
+  o["percent"] = b.percent;
+  o["low"] = b.low;
+  o["empty"] = b.empty;
+}
+
+// Deep sleep with a timer: protects the cell from running flat while the
+// switch is left on. On waking, setup() checks again before starting WiFi.
+static void sleepUntilCharged(float volts) {
+  servosDetach();
+  char line[24];
+  snprintf(line, sizeof(line), "%.2f V - laden!", volts);
+  face.showMessage("Akku leer", line);
+  delay(4000);
+  gfx->fillScreen(0x0000);
+  esp_sleep_enable_timer_wakeup((uint64_t)BATT_SLEEP_S * 1000000ULL);
+  esp_deep_sleep_start();
+}
+
+// Called when the battery state changed. Empty and on battery: sleep.
+// Empty but charging (USB): stay awake, keep the wheels still until the cell
+// has recovered a little.
+static void batteryReact(const BatteryState &b) {
+  driveLocked = b.empty;
+  if (b.empty) {
+    servosDetach();
+    if (!b.charging) sleepUntilCharged(b.volts);
+  }
 }
 
 // ------------------------------------------------------------------ network --
@@ -341,6 +420,10 @@ void setup() {
   face.begin(gfx);
   face.showMessage("MF26", "start...");
 
+  // Before WiFi: a flat cell (also after waking from the battery sleep) goes
+  // straight back to sleep instead of draining further.
+  if (batteryBegin()) batteryReact(batteryState());
+
   prefs.begin("mf26", false);
   trimLeft = prefs.getInt("trimL", 0);
   trimRight = prefs.getInt("trimR", 0);
@@ -382,9 +465,18 @@ void setup() {
     d["speed"] = (int)lroundf(cmdScale * 100);
     d["trimLeft"] = trimLeft;
     d["trimRight"] = trimRight;
+    batteryToJson(batteryState(), d["battery"].to<JsonObject>());
     JsonObject drive = d["drive"].to<JsonObject>();
     drive["x"] = cmdTurn;
     drive["y"] = cmdFwd;
+    String out;
+    serializeJson(d, out);
+    req->send(200, "application/json", out);
+  });
+
+  server.on("/api/battery", HTTP_GET, [](AsyncWebServerRequest *req) {
+    JsonDocument d;
+    batteryToJson(batteryState(), d.to<JsonObject>());
     String out;
     serializeJson(d, out);
     req->send(200, "application/json", out);
@@ -640,6 +732,8 @@ void setup() {
 
 void loop() {
   ws.cleanupClients();
+
+  if (batteryUpdate()) batteryReact(batteryState());
 
   float turn, fwd;
   portENTER_CRITICAL(&cmdMux);

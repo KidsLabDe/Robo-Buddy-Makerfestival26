@@ -22,6 +22,10 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
   #dot{width:9px;height:9px;border-radius:50%;background:#d0454c;transition:background .2s}
   #dot.on{background:#3fb950;box-shadow:0 0 10px #3fb95088}
   #status{color:var(--muted);font-weight:400;font-size:13px}
+  #batt{margin-left:auto;color:var(--muted);font-weight:400;font-size:13px;
+        font-variant-numeric:tabular-nums;white-space:nowrap}
+  #batt.low{color:#d29922}
+  #batt.empty{color:#f85149;font-weight:600}
   nav{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);
       border-radius:11px;padding:4px;align-items:center}
   nav button{background:none;border:0;color:var(--muted);padding:7px 18px;border-radius:8px;
@@ -76,7 +80,7 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
 </head>
 <body>
 
-<header><span id="dot"></span>MF26 <span id="status">verbinde…</span></header>
+<header><span id="dot"></span>MF26 <span id="status">verbinde…</span><span id="batt" hidden></span></header>
 
 <nav>
   <button id="tab-drive" class="on">Fahren</button>
@@ -615,6 +619,29 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
   };
 
   loadWifi();
+
+  // ------------------------------------------------------------- akku ---
+  const battEl = document.getElementById('batt');
+  async function loadBattery() {
+    let b;
+    try { b = await (await fetch('/api/battery')).json(); } catch { return; }
+    battEl.hidden = !b.present;
+    if (!b.present) return;
+    battEl.className = b.empty ? 'empty' : b.low ? 'low' : '';
+    if (!b.cell) {
+      battEl.textContent = 'kein Akku';
+      battEl.title = 'Die Räder drehen sich nur mit eingestecktem Akku.';
+    } else if (b.empty) {
+      battEl.textContent = `Akku leer · ${b.volts.toFixed(2)} V`;
+      battEl.title = 'Die Räder bleiben stehen, bis der Akku wieder etwas geladen ist.';
+    } else {
+      battEl.textContent = `${b.charging ? '⚡ ' : ''}Akku ${b.percent} %`;
+      battEl.title = `${b.volts.toFixed(2)} V, ${b.milliamps > 0 ? '+' : ''}${b.milliamps} mA`
+                   + (b.low ? ' – bitte bald laden' : '');
+    }
+  }
+  loadBattery();
+  setInterval(loadBattery, 5000);
 
   if (faceOnly) {
     document.querySelector('nav').hidden = true;

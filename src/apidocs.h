@@ -11,6 +11,7 @@ static const char OPENAPI_JSON[] PROGMEM = R"JSON({
 "tags":[{"name":"drive","description":"Fahren"},{"name":"wifi","description":"WLAN"},{"name":"face","description":"Gesicht"},{"name":"system","description":"Status und Einstellungen"}],
 "paths":{
 "/api/status":{"get":{"tags":["system"],"summary":"Aktueller Zustand des Roboters","responses":{"200":{"description":"OK","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Status"}}}}}}},
+"/api/battery":{"get":{"tags":["system"],"summary":"Akkustand lesen","description":"Spannung und Strom misst ein INA226 auf dem Powerboard. Der Ladestand in Prozent ist grob aus der Spannung geschätzt: beim Laden zeigt er zu viel, beim Fahren zu wenig. Ist der Akku leer, bleiben die Räder stehen; ohne USB schläft der Roboter dann ein und prüft stündlich erneut.","responses":{"200":{"description":"OK","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Battery"}}}}}}},
 "/api/drive":{"post":{"tags":["drive"],"summary":"Fahrbefehl setzen","description":"x lenkt, y gibt Gas. Werte von -1 bis 1. Der Roboter hält von selbst an, wenn 700 ms lang kein Befehl kommt - ein Programm sollte also mindestens zweimal pro Sekunde senden.","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Drive"},"example":{"x":0,"y":0.5}}}},"responses":{"200":{"description":"Angenommen","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Ok"}}}},"400":{"description":"Daten waren kein JSON-Objekt"}}}},
 "/api/stop":{"post":{"tags":["drive"],"summary":"Beide Räder sofort stoppen","responses":{"200":{"description":"Gestoppt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Ok"}}}}}}},
 "/api/settings":{"put":{"tags":["system"],"summary":"Tempolimit und Radtrimmung setzen","description":"Die Trimmung sind Mikrosekunden auf den 1500-us-Neutralpuls und wird im Gerät gespeichert. Damit stellt man ein schleichendes Servo ruhig.","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Settings"},"example":{"speed":60,"trimLeft":0,"trimRight":-8}}}},"responses":{"200":{"description":"Aktualisiert","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Settings"}}}}}}},
@@ -43,7 +44,17 @@ static const char OPENAPI_JSON[] PROGMEM = R"JSON({
 "rssi":{"type":"integer"},"clients":{"type":"integer","description":"Verbundene Websocket-Clients."},
 "uptimeMs":{"type":"integer"},"freeHeap":{"type":"integer"},
 "speed":{"type":"integer"},"trimLeft":{"type":"integer"},"trimRight":{"type":"integer"},
+"battery":{"$ref":"#/components/schemas/Battery"},
 "drive":{"$ref":"#/components/schemas/Drive"}}},
+"Battery":{"type":"object","properties":{
+"present":{"type":"boolean","description":"Der Messchip antwortet. false ohne Powerboard - dann sind alle anderen Werte 0."},
+"cell":{"type":"boolean","description":"Ein Akku steckt. Ohne Akku drehen sich die Räder nicht, auch nicht an USB."},
+"volts":{"type":"number","description":"Akkuspannung in Volt."},
+"milliamps":{"type":"integer","description":"Strom in mA. Positiv = der Akku wird geladen, negativ = der Roboter verbraucht Strom."},
+"charging":{"type":"boolean"},
+"percent":{"type":"integer","minimum":0,"maximum":100,"description":"Grob geschätzter Ladestand."},
+"low":{"type":"boolean","description":"Unter 3,6 V - bald laden."},
+"empty":{"type":"boolean","description":"Leer: die Räder bleiben stehen, bis der Akku wieder über 3,7 V ist."}}},
 "Wifi":{"type":"object","properties":{
 "ssid":{"type":"string","description":"Gespeichertes Netz, leer wenn keines."},
 "saved":{"type":"boolean"},"connected":{"type":"boolean"},"connecting":{"type":"boolean"},
