@@ -26,12 +26,30 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
         font-variant-numeric:tabular-nums;white-space:nowrap}
   #batt.low{color:#d29922}
   #batt.empty{color:#f85149;font-weight:600}
-  nav{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);
-      border-radius:11px;padding:4px;align-items:center}
-  nav button{background:none;border:0;color:var(--muted);padding:7px 18px;border-radius:8px;
+  #batt{cursor:pointer}
+  .meter{position:relative;height:30px;border:2px solid var(--line);border-radius:8px;
+         margin:4px 6px 12px 0;background:#0d1117}
+  .meter::after{content:"";position:absolute;right:-8px;top:8px;width:5px;height:10px;
+                border-radius:0 3px 3px 0;background:var(--line)}
+  .meter i{position:absolute;inset:2px auto 2px 2px;border-radius:5px;background:#3fb950;
+           transition:width .4s,background .4s}
+  .meter.low i{background:#d29922}
+  .meter.empty i{background:#f85149}
+  .meter b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+           font-size:14px;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
+  .val{flex:1;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+  .val small{color:var(--muted)}
+  #battState{font-weight:600}
+  #battState.charge{color:#3fb950}
+  #battState.drain{color:var(--accent)}
+  #battState.warn{color:#d29922}
+  #battState.bad{color:#f85149}
+  nav{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);
+      border-radius:11px;padding:4px;align-items:center;max-width:100%}
+  nav button{background:none;border:0;color:var(--muted);padding:7px clamp(9px,3vw,18px);border-radius:8px;
              font:inherit;font-size:13.5px;cursor:pointer}
   nav button.on{background:var(--accent);color:#04222e;font-weight:600}
-  nav a{color:var(--muted);text-decoration:none;padding:7px 14px;font-size:13.5px}
+  nav a{color:var(--muted);text-decoration:none;padding:7px clamp(8px,2.5vw,14px);font-size:13.5px}
   nav a:hover{color:var(--fg)}
   .tab{display:none;flex-direction:column;align-items:center;gap:14px;width:100%}
   .tab.on{display:flex}
@@ -86,6 +104,7 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
   <button id="tab-drive" class="on">Fahren</button>
   <button id="tab-face">Gesicht</button>
   <button id="tab-wifi">WLAN</button>
+  <button id="tab-batt">Akku</button>
   <a href="/docs">API</a>
 </nav>
 
@@ -174,6 +193,21 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
   <p class="hint">Änderungen wirken sofort und werden auf dem Roboter gespeichert.</p>
 </section>
 
+<section class="tab" id="pane-batt">
+  <div class="panel">
+    <h3>Akku</h3>
+    <div class="meter" id="battMeter"><i id="battFill" style="width:0"></i><b id="battPct">–</b></div>
+    <div class="row"><label>Zustand</label><span class="val" id="battState">wird geladen…</span></div>
+    <div class="row"><label>Spannung</label><span class="val" id="battV">–</span></div>
+    <div class="row"><label>Strom</label><span class="val" id="battI">–</span></div>
+    <div class="row"><label>Leistung</label><span class="val" id="battP">–</span></div>
+  </div>
+  <p class="hint">Gemessen vom INA226 auf dem Powerboard, jede Sekunde neu.
+     Der Ladestand ist aus der Spannung geschätzt: beim Laden zeigt er etwas
+     zu viel, beim Fahren etwas zu wenig. Unter 3,6&nbsp;V bald laden, unter
+     3,5&nbsp;V bleiben die Räder stehen.</p>
+</section>
+
 <section class="tab" id="pane-wifi">
   <div class="panel">
     <h3>Eigenes WLAN</h3>
@@ -219,14 +253,18 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
   };
 
   // ------------------------------------------------------------ reiter ---
-  const panes = { drive: 'pane-drive', face: 'pane-face', wifi: 'pane-wifi' };
+  const panes = { drive: 'pane-drive', face: 'pane-face', wifi: 'pane-wifi', batt: 'pane-batt' };
+  let currentTab = 'drive';
+  function showTab(key) {
+    currentTab = key;
+    for (const k of Object.keys(panes)) {
+      document.getElementById('tab-' + k).classList.toggle('on', k === key);
+      document.getElementById(panes[k]).classList.toggle('on', k === key);
+    }
+    if (key === 'batt' && typeof loadBattery === 'function') loadBattery();
+  }
   for (const key of Object.keys(panes)) {
-    document.getElementById('tab-' + key).onclick = () => {
-      for (const k of Object.keys(panes)) {
-        document.getElementById('tab-' + k).classList.toggle('on', k === key);
-        document.getElementById(panes[k]).classList.toggle('on', k === key);
-      }
-    };
+    document.getElementById('tab-' + key).onclick = () => showTab(key);
   }
 
   // ---------------------------------------------------------- joystick ---
@@ -622,26 +660,73 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
 
   // ------------------------------------------------------------- akku ---
   const battEl = document.getElementById('batt');
-  async function loadBattery() {
-    let b;
-    try { b = await (await fetch('/api/battery')).json(); } catch { return; }
+  const $ = id => document.getElementById(id);
+  battEl.onclick = () => showTab('batt');
+  const fmtV = v => v.toFixed(2).replace('.', ',') + ' V';
+  function fmtI(ma) {
+    const a = Math.abs(ma);
+    return a >= 1000 ? (a / 1000).toFixed(2).replace('.', ',') + ' A' : a + ' mA';
+  }
+  function showBattery(b) {
     battEl.hidden = !b.present;
-    if (!b.present) return;
+    // header
     battEl.className = b.empty ? 'empty' : b.low ? 'low' : '';
-    if (!b.cell) {
+    if (!b.present) {
+      battEl.textContent = '';
+    } else if (!b.cell) {
       battEl.textContent = 'kein Akku';
-      battEl.title = 'Die Räder drehen sich nur mit eingestecktem Akku.';
     } else if (b.empty) {
-      battEl.textContent = `Akku leer · ${b.volts.toFixed(2)} V`;
-      battEl.title = 'Die Räder bleiben stehen, bis der Akku wieder etwas geladen ist.';
+      battEl.textContent = `Akku leer · ${fmtV(b.volts)}`;
     } else {
       battEl.textContent = `${b.charging ? '⚡ ' : ''}Akku ${b.percent} %`;
-      battEl.title = `${b.volts.toFixed(2)} V, ${b.milliamps > 0 ? '+' : ''}${b.milliamps} mA`
-                   + (b.low ? ' – bitte bald laden' : '');
     }
+    battEl.title = 'Akku-Details';
+
+    // akku tab
+    const st = $('battState');
+    const meter = $('battMeter');
+    meter.className = 'meter' + (b.empty ? ' empty' : b.low ? ' low' : '');
+    if (!b.present) {
+      st.textContent = 'kein Messchip – kein Powerboard?'; st.className = 'bad';
+      $('battPct').textContent = '–'; $('battFill').style.width = '0';
+      $('battV').textContent = $('battI').textContent = $('battP').textContent = '–';
+      return;
+    }
+    $('battV').textContent = fmtV(b.volts);
+    const mw = Math.round(b.volts * b.milliamps);
+    if (!b.cell) {
+      st.textContent = 'kein Akku eingesteckt'; st.className = 'bad';
+      $('battPct').textContent = '–'; $('battFill').style.width = '0';
+      $('battI').textContent = $('battP').textContent = '–';
+      return;
+    }
+    $('battPct').textContent = b.percent + ' %';
+    $('battFill').style.width = `calc(${b.percent}% - 4px)`;
+    if (b.empty) {
+      st.textContent = b.charging ? 'leer – lädt, Räder gesperrt' : 'leer – bitte laden';
+      st.className = 'bad';
+    } else if (b.charging) {
+      st.textContent = '⚡ lädt'; st.className = 'charge';
+    } else if (b.milliamps < -20) {
+      st.textContent = b.low ? 'entlädt – bald laden' : 'entlädt'; st.className = b.low ? 'warn' : 'drain';
+    } else {
+      st.textContent = b.low ? 'schwach – bald laden' : 'ruht'; st.className = b.low ? 'warn' : '';
+    }
+    const dir = b.milliamps > 20 ? 'hinein' : b.milliamps < -20 ? 'heraus' : '';
+    $('battI').innerHTML = fmtI(b.milliamps) + (dir ? ` <small>${dir}</small>` : '');
+    $('battP').textContent = Math.abs(mw) >= 1000
+      ? (Math.abs(mw) / 1000).toFixed(2).replace('.', ',') + ' W'
+      : Math.abs(mw) + ' mW';
+  }
+  async function loadBattery() {
+    try { showBattery(await (await fetch('/api/battery')).json()); } catch {}
   }
   loadBattery();
-  setInterval(loadBattery, 5000);
+  // every second while the Akku tab is open, otherwise every 5 s for the header
+  let battTick = 0;
+  setInterval(() => {
+    if (currentTab === 'batt' || ++battTick % 5 === 0) loadBattery();
+  }, 1000);
 
   if (faceOnly) {
     document.querySelector('nav').hidden = true;
