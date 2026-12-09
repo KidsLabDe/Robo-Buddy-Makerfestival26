@@ -37,7 +37,8 @@
 #define PIN_TFT_CS   21
 #define PIN_TFT_RST   3  // drive reset from a GPIO, do NOT tie it to 5V
 
-#define TFT_ROTATION 0  // 0/1/2/3 - bump by 2 if the face shows up upside down
+#define TFT_ROTATION 2  // 0/1/2/3 in 90° steps; 2 = display mounted upside down
+                        // in the housing, as on the powerboard build
 #define TFT_SPI_HZ   40000000
 
 // I2C bus of the powerboard: both I2C ports and the INA226 battery monitor,
