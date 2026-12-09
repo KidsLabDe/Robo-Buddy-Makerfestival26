@@ -20,7 +20,10 @@ gebraucht.
 
 Fertige Firmware ohne Installation aufspielen:
 
-**→ [Robo-Buddy flashen](https://makeyourschool.github.io/Robo-Buddy-Makerfestival26/)**
+**→ [Robo-Buddy flashen](https://hackerwerkstatt.de/Workshops/02-05-Firmware/flasher/)**
+
+Schritt für Schritt erklärt, auch für Kinder: [HackerWerkstatt, Staffel 2,
+Episode 5](https://hackerwerkstatt.de/).
 
 Roboter mit einem USB-C-Datenkabel anstecken, auf der Seite verbinden, fertig.
 Das braucht einen Rechner mit **Chrome**, **Edge** oder **Firefox ab 151** —
@@ -32,8 +35,14 @@ Die Firmware dort ist für den Roboter mit **Powerboard** und **ESP32-C6-Zero**
 direkt am Display passt sie nicht mehr; dafür den Stand vor `d6ff235` selbst
 bauen.
 
-Die aufgespielte Datei liegt als `docs/firmware/mf26-standalone.bin` im Repo.
-Nach Änderungen am Quellcode erzeugt `tools/release-firmware.sh` sie neu.
+Die Flasher-Seite liegt in `docs/`, die Firmware als
+`docs/firmware/mf26-standalone.bin`. Ausgeliefert wird eine Kopie davon aus
+dem Repo [KidsLab/Hackerwerkstatt](https://codeberg.org/KidsLab/Hackerwerkstatt)
+(`Workshops/02-05-Firmware/flasher/`). Nach Änderungen am Quellcode baut
+`tools/release-firmware.sh` die Firmware neu und kopiert sie samt
+`manifest.json` dorthin, wenn das Repo daneben in `../Hackerwerkstatt` liegt.
+Dort dann committen und pushen; die Seite aktualisiert sich innerhalb von
+fünf Minuten.
 
 ## Selbst bauen
 
