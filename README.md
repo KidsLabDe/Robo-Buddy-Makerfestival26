@@ -27,6 +27,11 @@ Das braucht einen Rechner mit **Chrome**, **Edge** oder **Firefox ab 151** —
 Safari kann die dafür nötige Web-Serial-Schnittstelle nicht, Handys und Tablets
 ebenfalls nicht.
 
+Die Firmware dort ist für den Roboter mit **Powerboard** und **ESP32-C6-Zero**
+(siehe „Akku und Powerboard“). Für den alten Aufbau mit dem C6 Super Mini
+direkt am Display passt sie nicht mehr; dafür den Stand vor `d6ff235` selbst
+bauen.
+
 Die aufgespielte Datei liegt als `docs/firmware/mf26-standalone.bin` im Repo.
 Nach Änderungen am Quellcode erzeugt `tools/release-firmware.sh` sie neu.
 
