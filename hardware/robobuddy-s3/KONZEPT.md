@@ -49,6 +49,7 @@ ToF, IMU und Mikrofon gibt es bei JLC nur mit **Standard-PCBA**.
 ## Mechanik
 
 - **Mock-up:** `cad/MF26-RoboBuddy-S3-Mockup.sc`, Bilder `mockup_*.png`. Bauteile als Klötzchen, Lage ungefähr.
+- **3D-Bilder (Stand Layout):** `render_*.png` – echte Platinen aus KiCad mit Unterteil, Rad2, Dragwheel2 und Display. ESP, USB-C, Taster, Schalter, Summer, Mikrofon, RGB-LED und Akkubuchse sind Ersatzklötzchen (kein KiCad-3D-Modell); Servos sind Klötzchen; Oberteil nicht gezeigt. Skript: `tools/render3d/`.
 - **Display:** Lasche nach unten, Stifte zeigen nach hinten in eine gewinkelte Buchsenleiste oben auf der Platine (x 7,7–16,2). Maße: `cad/MF26-Display-GC9A01.sc`. Unter der Platine geht es nicht, dort liegen die Servos (nur 1,1 mm Luft). Folge: Displaymitte z ≈ 42 statt 35,5, Oberteil vorne ca. 4 mm höher (VorneH ≈ 70). Rahmen nach unten offen, Firmware dreht das Bild um 180°. Die Platine beginnt erst bei x 5,5, die Lasche hängt davor.
 - **USB-C** sitzt jetzt direkt auf der Platine, Mitte z ≈ 17,7 statt 27,5: Öffnung im Oberteil tiefer setzen. **Schalter** rückt an der Schräge nach vorne (Platz für den ESP).
 - **ESP:** hinten mittig, Antenne an der Hinterkante (dort kein Kupfer).
