@@ -1,0 +1,202 @@
+(footprint "Buzzer_MLT-5020"
+	(version 20240108)
+	(generator "gen_fp.py")
+	(generator_version "1")
+	(layer "F.Cu")
+	(descr "Huaneng MLT-5020 Magnetbuzzer 5x5x2 mm, C94598. Pad 1 = +, Schallloch oben")
+	(tags "buzzer magnetic SMD")
+	(property "Reference" "REF**"
+		(at 0 -3.9 0)
+		(layer "F.SilkS")
+		(uuid "df1fbcab-fd4c-5b43-8ab2-29d7c492cc60")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Buzzer_MLT-5020"
+		(at 0 3.9 0)
+		(layer "F.Fab")
+		(uuid "785d3895-5e8a-51d3-b71f-1ebb82136ab1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.5 -2.5)
+		(end 2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "48a287e3-e007-5f83-a34c-2fd58a2e4c9d")
+	)
+	(fp_line
+		(start 2.5 -2.5)
+		(end 2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f8942b9e-3bea-5236-bcef-ac1a6bf70d2e")
+	)
+	(fp_line
+		(start 2.5 2.5)
+		(end -2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "beb67b6d-65ba-503d-9546-4c9cd9ba241d")
+	)
+	(fp_line
+		(start -2.5 2.5)
+		(end -2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "48bd15d7-f2a2-5d63-a2d9-33796b463735")
+	)
+	(fp_line
+		(start -3.5 -2.9)
+		(end 3.5 -2.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5e679ecd-5ac8-5eb2-9f4c-3a7ad865571c")
+	)
+	(fp_line
+		(start 3.5 -2.9)
+		(end 3.5 2.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d4753ad3-ab7b-5bc7-9c96-6cce0c06379c")
+	)
+	(fp_line
+		(start 3.5 2.9)
+		(end -3.5 2.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5866fe27-4aec-543c-86fb-14d32cf97b6f")
+	)
+	(fp_line
+		(start -3.5 2.9)
+		(end -3.5 -2.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8a6ea870-d6a2-5233-8bcf-9f6ddc413867")
+	)
+	(fp_line
+		(start -2.6 -0.65)
+		(end -2.6 0.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "29e813e4-aa41-5284-9714-2c1ab7e4c06b")
+	)
+	(fp_line
+		(start 2.6 -0.65)
+		(end 2.6 0.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ed18aed0-48f3-5c05-bf96-9548b73e1370")
+	)
+	(fp_line
+		(start -0.8 -2.6)
+		(end 1.6 -2.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "71bdda29-c491-5cd0-8f62-7874120b72e5")
+	)
+	(fp_line
+		(start 1.6 -2.6)
+		(end 2.6 -1.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0e7ae61b-2530-5179-90d7-4923ec713401")
+	)
+	(fp_line
+		(start 2.6 -1.6)
+		(end 2.6 -0.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "172abc8d-0536-5133-94ad-d238b5184235")
+	)
+	(fp_line
+		(start -0.8 2.6)
+		(end 0.8 2.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f7b87d9c-e6e8-5309-9162-c0baad68f0b3")
+	)
+	(fp_line
+		(start -3.2 2)
+		(end -3.2 2.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b8025844-cb84-517c-9f8f-be7cc81a5eda")
+	)
+	(pad "1" smd roundrect
+		(at -1.95 1.35)
+		(size 1.9 1)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "2afae675-c935-522d-8001-2674d37fff94")
+	)
+	(pad "2" smd roundrect
+		(at 1.95 1.35)
+		(size 1.9 1)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "3e740b9e-f5d0-5318-8aa2-9c2cc54677f9")
+	)
+	(pad "" smd roundrect
+		(at -1.95 -1.35)
+		(size 1.9 1)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "53e47ccd-562c-52e1-8e68-466faec7f7c9")
+	)
+)

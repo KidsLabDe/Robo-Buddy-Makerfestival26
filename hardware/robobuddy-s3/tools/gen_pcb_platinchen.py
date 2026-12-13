@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Layout of the two daughterboards: tof/ (VL53L0X, 3x) and linie/ (3x ITR8307).
+
+    python3 hardware/robobuddy-s3/tools/gen_pcb_platinchen.py
+
+Placement by hand, tracks by Freerouting (small boards, a few seconds),
+GND pour on both sides.
+
+ToF board, 7.5 x 10 mm, stands upright behind its hole in the shell. Front
+(F side) = sensor face, KiCad top = up. The right-angle 1.27 mm header sits
+on the back (B side), its pins leave through the bottom edge into the socket
+J5/J6/J7 of the main board. Pin 1 is on the left as seen from the front; the
+sockets on the main board are turned to match (see gen_pcb.py).
+
+Line board, 26 x 14 mm (mock-up: 10, made longer to the rear for the connector), hangs under the base on two spacers (holes at the
+spacers of the mock-up, CAD (6, 19) and (6, 41)). KiCad X = CAD y - 17,
+KiCad Y = CAD x - 1 (front at the top). Sensors on the bottom, looking at the
+floor (their bodies sit in board cutouts); connector and passives on the top, the cable goes up through the
+cable hole of the base at CAD (6.5, 30).
+"""
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gen_pcb as g  # noqa: E402  (patches KiCad's iterators)
+import pcbnew  # noqa: E402
+import route  # noqa: E402
+
+mm = pcbnew.FromMM
+
+BOARDS = {
+    'tof': dict(size=(7.5, 10.0), parts={
+        'U1': (3.75, 5.0, 0, False),
+        'C1': (1.9, 1.3, 0, False),
+        'C2': (5.55, 1.4, 0, False),
+        'J1': ('header', 8.8, False),
+    }, holes=[], text=('ToF', 3.75, 2.0)),
+    'linie': dict(size=(26.0, 14.0), parts={
+        # sensors on the bottom, their bodies sit in the cutouts of the footprint
+        'U1': (7.0, 5.0, 0, True), 'U2': (13.0, 5.0, 0, True), 'U3': (19.0, 5.0, 0, True),
+        'R1': (2.0, 8.4, 0, False), 'R4': (5.6, 8.4, 0, False), 'C1': (2.0, 10.3, 0, False),
+        'R2': (5.6, 10.3, 0, False), 'R5': (2.0, 12.2, 0, False), 'C2': (5.6, 12.2, 0, False),
+        'R3': (20.4, 8.4, 0, False), 'R6': (24.0, 8.4, 0, False), 'C3': (20.4, 10.3, 0, False),
+        'C4': (24.0, 10.3, 0, False),
+        'J1': (13.0, 13.0 - 2.575, 0, False),      # opening (local +Y) to the rear edge
+        'H1': (2.0, 5.0, 0, False), 'H2': (24.0, 5.0, 0, False),
+    }, holes=['H1', 'H2'], text=('LINIE  1  2  3', 13.0, 1.5)),
+}
+
+
+def header_orientation(fp, row_y, width):
+    """Right-angle header on the back: row along +X with pad 1 left, pins
+    pointing down (+Y) past the bottom edge, centred on the board."""
+    if not fp.IsFlipped():
+        fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+    for rot in (0, 90, 180, 270):
+        fp.SetOrientationDegrees(rot)
+        fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+        p1, p5 = fp.FindPadByNumber('1').GetPosition(), fp.FindPadByNumber('5').GetPosition()
+        box = fp.GetCourtyard(pcbnew.B_CrtYd).BBox()
+        if p5.x - p1.x > mm(5) and abs(p5.y - p1.y) < mm(0.01) and box.GetBottom() > p1.y + mm(3):
+            fp.SetPosition(pcbnew.VECTOR2I(mm(width / 2) - (p1.x + p5.x) // 2, mm(row_y) - p1.y))
+            return
+    sys.exit('header orientation not found')
+
+
+def build(name, spec):
+    sch = os.path.join(PROJ, name, f'robobuddy-s3-{name}.kicad_sch')
+    pcb = os.path.join(PROJ, name, f'robobuddy-s3-{name}.kicad_pcb')
+    g.SCH = sch
+    # design rules and net classes of the main board, edge clearance 0.25:
+    # the ITR8307 pads sit 0.3 mm from their own cutout (land pattern of the
+    # footprint); JLC routes edges with 0.2 mm copper clearance
+    pro = pcb[:-10] + '.kicad_pro'
+    main = json.load(open(os.path.join(PROJ, 'robobuddy-s3.kicad_pro'), encoding='utf-8'))
+    mine = json.load(open(pro, encoding='utf-8'))
+    mine['board']['design_settings'] = main['board']['design_settings']
+    mine['board']['design_settings']['rules']['min_copper_edge_clearance'] = 0.25
+    mine['net_settings'] = main['net_settings']
+    mine['net_settings']['netclass_patterns'] = [{'netclass': 'Power', 'pattern': '/GND'}]
+    json.dump(mine, open(pro, 'w', encoding='utf-8'), indent=2)
+    comps, pads = g.netlist()
+    board = pcbnew.NewBoard(pcb)
+    nets = {}
+    for n in sorted(set(pads.values())):
+        if n.startswith('unconnected-'):
+            continue
+        ni = pcbnew.NETINFO_ITEM(board, n)
+        board.Add(ni)
+        nets[n] = ni
+    w, h = spec['size']
+    fps = {}
+    for ref, c in sorted(comps.items()):
+        fp = g.load_fp(c['fp'])
+        fp.SetReference(ref)
+        fp.SetValue(c['value'])
+        fp.Value().SetVisible(False)
+        fp.Reference().SetVisible(False)
+        if c['fields'].get('LCSC'):
+            fld = pcbnew.PCB_FIELD(fp, pcbnew.FIELD_T_USER, 'LCSC')
+            fld.SetText(c['fields']['LCSC'])
+            fld.SetVisible(False)
+            fp.Add(fld)
+        for pad in fp.Pads():
+            n = pads.get((ref, pad.GetNumber()))
+            if n in nets:
+                pad.SetNet(nets[n])
+        board.Add(fp)
+        fps[ref] = fp
+        p = spec['parts'][ref]
+        if p[0] == 'header':
+            header_orientation(fp, p[1], w)
+            # its silkscreen outline sits on the pins that stick out of the
+            # edge: move it to Fab (Remove() upsets KiCad 10's Python binding)
+            for gr in list(fp.GraphicalItems()):
+                if gr.GetLayer() == pcbnew.F_SilkS:
+                    gr.SetLayer(pcbnew.F_Fab)
+                elif gr.GetLayer() == pcbnew.B_SilkS:
+                    gr.SetLayer(pcbnew.B_Fab)
+            continue
+        x, y, rot, bottom = p
+        if bottom:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(rot)
+        fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+    for ref in spec['holes']:
+        fps[ref].SetLocalClearance(mm(0.5))
+    for (ax, ay), (bx, by) in (((0, 0), (w, 0)), ((w, 0), (w, h)), ((w, h), (0, h)), ((0, h), (0, 0))):
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(pcbnew.VECTOR2I(mm(ax), mm(ay)))
+        s.SetEnd(pcbnew.VECTOR2I(mm(bx), mm(by)))
+        s.SetLayer(pcbnew.Edge_Cuts)
+        s.SetWidth(mm(0.1))
+        board.Add(s)
+    msg, tx, ty = spec['text']
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(msg)
+    t.SetPosition(pcbnew.VECTOR2I(mm(tx), mm(ty)))
+    t.SetLayer(pcbnew.F_SilkS if name == 'linie' else pcbnew.B_SilkS)
+    t.SetMirrored(name != 'linie')
+    t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+    t.SetTextThickness(mm(0.12))
+    board.Add(t)
+    board.Save(pcb)
+
+    # route: Freerouting on the bare board, then GND pours on both sides
+    board = pcbnew.LoadBoard(pcb)
+    with tempfile.TemporaryDirectory() as d:
+        route.import_ses(board, route.freeroute(board, d, name, 0.25, 30))
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        z = pcbnew.ZONE(board)
+        z.SetLayer(layer)
+        z.SetNet(board.FindNet('/GND'))
+        z.SetLocalClearance(mm(0.25))
+        z.SetMinThickness(mm(0.2))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+        o = z.Outline()
+        o.NewOutline()
+        for x, y in ((0, 0), (w, 0), (w, h), (0, h)):
+            o.Append(mm(x), mm(y))
+        o.Inflate(mm(-0.4), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, mm(0.01))
+        board.Add(z)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(pcb, board)
+    rep = route.drc_report(pcb)
+    kinds = {}
+    for v in rep['violations']:
+        kinds[v['type']] = kinds.get(v['type'], 0) + 1
+    print(f'{name}: offen {len(rep["unconnected_items"])}, DRC {kinds}')
+
+
+def main():
+    for name, spec in BOARDS.items():
+        build(name, spec)
+
+
+if __name__ == '__main__':
+    main()

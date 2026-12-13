@@ -1,0 +1,169 @@
+(footprint "LED_RGB_1615"
+	(version 20240108)
+	(generator "gen_fp.py")
+	(generator_version "1")
+	(layer "F.Cu")
+	(descr "TOGIALED TJ-S1615SW6TGLCCYRGB-A5 RGB 1,6x1,5 mm gemeinsame Anode, C273610. Pads nach Device:LED_RGBA nummeriert (phys. 1=A ist Pad 4)")
+	(tags "LED RGB 1615 common anode")
+	(property "Reference" "REF**"
+		(at 0 -2.05 0)
+		(layer "F.SilkS")
+		(uuid "df1fbcab-fd4c-5b43-8ab2-29d7c492cc60")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_RGB_1615"
+		(at 0 2.05 0)
+		(layer "F.Fab")
+		(uuid "785d3895-5e8a-51d3-b71f-1ebb82136ab1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.8 -0.75)
+		(end 0.8 -0.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "13e79d39-5088-5e18-a78d-a9b013426140")
+	)
+	(fp_line
+		(start 0.8 -0.75)
+		(end 0.8 0.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e56cd7d1-b3b8-5750-ab88-78cd014c1423")
+	)
+	(fp_line
+		(start 0.8 0.75)
+		(end -0.8 0.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "08ced8e6-871e-526f-a340-0a7f19934dca")
+	)
+	(fp_line
+		(start -0.8 0.75)
+		(end -0.8 -0.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "291c14ea-1a92-56ff-9615-caea18c836bf")
+	)
+	(fp_line
+		(start -1.55 -1.05)
+		(end 1.55 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c2aa5b93-d653-55a8-ac90-39ab52230ba1")
+	)
+	(fp_line
+		(start 1.55 -1.05)
+		(end 1.55 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "15e4b190-c8e2-5aaa-a2eb-d75082b77365")
+	)
+	(fp_line
+		(start 1.55 1.05)
+		(end -1.55 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "85ee813c-b933-52f3-9b69-4bdb93a9555b")
+	)
+	(fp_line
+		(start -1.55 1.05)
+		(end -1.55 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "16728dc4-7e5f-5eb7-8be9-08afb41356d4")
+	)
+	(fp_line
+		(start -0.3 -1.05)
+		(end 0.3 -1.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cb771352-d829-5f46-835a-8d6449f5942d")
+	)
+	(fp_line
+		(start -0.3 1.05)
+		(end 0.3 1.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1d5ec0d8-5cda-55ad-8592-b0a9c653415a")
+	)
+	(fp_line
+		(start 1.55 -1.05)
+		(end 1.55 -0.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2a999782-8cd6-55fd-9d73-cf93e19125e5")
+	)
+	(pad "4" smd roundrect
+		(at 0.875 -0.525)
+		(size 0.85 0.55)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "25cc9ae7-6ef7-53f9-ba9c-dd846508fc5b")
+	)
+	(pad "3" smd roundrect
+		(at -0.875 -0.525)
+		(size 0.85 0.55)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "86e44cd7-5b89-5523-9e3d-0c31314a7afd")
+	)
+	(pad "2" smd roundrect
+		(at -0.875 0.525)
+		(size 0.85 0.55)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "aa598af0-f677-5f4c-b40e-f3f6e198b2d0")
+	)
+	(pad "1" smd roundrect
+		(at 0.875 0.525)
+		(size 0.85 0.55)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "16ccfe08-9f6b-506d-8023-ddeb8ee7be34")
+	)
+)
