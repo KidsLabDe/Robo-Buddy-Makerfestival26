@@ -95,7 +95,9 @@ def masks(board, grid, net, grow):
         for fp in board.GetFootprints():
             for pad in fp.Pads():
                 if pad.GetDrillSize().x > 0 and (pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH or item_net(pad) != net):
-                    r = pad.GetDrillSize().x / 2 + nm(0.25 + grow)
+                    # a local clearance of pad or footprint wins (H1: 0.5 mm)
+                    lc = pad.GetLocalClearance() or fp.GetLocalClearance() or 0
+                    r = pad.GetDrillSize().x / 2 + max(nm(0.25), lc) + nm(grow)
                     c = grid.cell(pad.GetPosition())
                     rr = pcbnew.ToMM(r) / GRID
                     ImageDraw.Draw(img).ellipse((c[0] - rr, c[1] - rr, c[0] + rr, c[1] + rr), fill=1)
@@ -111,6 +113,22 @@ def masks(board, grid, net, grow):
     for layer in LAYERS:
         out[layer] |= ~inside
     return out
+
+
+def smd_pads(board, grid, grow):
+    """Cells on or near any SMD pad: no via there (it would pull the solder
+    away from the pad, worst under an LGA like the ToF sensors)."""
+    img = grid.blank()
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                if pad.IsOnLayer(layer):
+                    poly = pcbnew.SHAPE_POLY_SET()
+                    pad.TransformShapeToPolygon(poly, layer, nm(grow), nm(0.01), pcbnew.ERROR_OUTSIDE)
+                    grid.draw(img, poly)
+    return np.array(img, dtype=bool)
 
 
 def targets(grid, items):
@@ -284,7 +302,7 @@ def finish(board):
         start = targets(grid, start_items)
         goal = targets(grid, goal_items) | extra_goal
         mv = masks(board, grid, net.GetNetCode(), VIA_D / 2)
-        via_ok = ~np.logical_or.reduce([mv[l] for l in LAYERS])
+        via_ok = ~np.logical_or.reduce([mv[l] for l in LAYERS]) & ~smd_pads(board, grid, VIA_D / 2 + 0.05)
         path = None
         for w in (width, 0.25, 0.2, 0.15):  # narrower if the nominal width does not get through
             if w > width:

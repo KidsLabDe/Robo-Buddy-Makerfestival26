@@ -179,13 +179,13 @@ for i, (ref, net, rref) in enumerate([('J2', 'SERVO_L', 'R13'), ('J3', 'SERVO_R'
 # --- ESP32-S3-MINI-1 ------------------------------------------------------
 # Pins chosen for the layout: the module sits at the rear, its three pad rows
 # each serve the parts on their side (front row: display in connector order).
-ESP = {'1': 'GND', '2': 'GND', '3': '3V3', '4': 'BOOT', '5': 'XSHUT_R', '6': 'SERVO_R', '7': None,
+ESP = {'1': 'GND', '2': 'GND', '3': '3V3', '4': 'BOOT', '5': 'XSHUT_R', '6': 'SERVO_R', '7': 'IR_R',
        '8': 'BUZZER', '9': 'MIC_CLK', '10': 'MIC_DATA', '11': 'LINE_IR_EN', '12': 'LINE1', '13': 'LINE2',
        '14': 'LINE3', '15': 'I2C_SDA', '16': 'I2C_SCL', '17': 'TFT_SCK', '18': 'TFT_MOSI',
        '19': 'TFT_DC', '20': 'TFT_CS', '21': 'TFT_RST', '22': 'XSHUT_V', '23': 'USB_DN', '24': 'USB_DP',
        '25': 'IMU_INT', '26': None, '27': 'XSHUT_U', '28': 'TOF_INT', '29': None, '30': None,
-       '31': 'SERVO_L', '32': 'SERVO_EN', '33': 'XSHUT_L', '34': 'LED_R', '35': 'LED_G', '36': 'LED_B', '37': None,
-       '38': None, '39': 'UART_TX', '40': 'UART_RX', '41': None, '42': 'GND', '43': 'GND', '44': None,
+       '31': 'SERVO_L', '32': 'SERVO_EN', '33': 'XSHUT_L', '34': 'LED_R', '35': 'LED_G', '36': 'LED_B', '37': 'IR_L',
+       '38': 'IR_V', '39': 'UART_TX', '40': 'UART_RX', '41': None, '42': 'GND', '43': 'GND', '44': None,
        '45': 'EN'}
 ESP.update({str(n): 'GND' for n in range(46, 66)})
 part('U4', 'RF_Module:ESP32-S3-MINI-1', 'ESP32-S3-MINI-1-N8', 'RF_Module:ESP32-S2-MINI-1', 'C2913206',
@@ -205,11 +205,12 @@ Rv('R17', '2.2k', '3V3', 'I2C_SDA', p(190, 8), 'Pull-up SDA (INA226, IMU, 4x ToF
 Rv('R18', '2.2k', '3V3', 'I2C_SCL', p(194, 8), 'Pull-up SCL')
 
 # --- ToF: vorne, links, rechts auf Steck-Platinchen; unten direkt -------------
-for i, (ref, side, xs, rref) in enumerate([('J5', 'vorne', 'XSHUT_V', 'R19'), ('J6', 'links', 'XSHUT_L', 'R20'),
-                                           ('J7', 'rechts', 'XSHUT_R', 'R21')]):
-    part(ref, 'Connector:Conn_01x05_Socket', f'ToF {side}', 'Connector_PinSocket_1.27mm:PinSocket_1x05_P1.27mm_Vertical', 'C22438071',
-         {'1': '3V3', '2': 'GND', '3': 'I2C_SDA', '4': 'I2C_SCL', '5': xs}, p(196, 26 + i * 14), ty=8.89,
-         desc='Buchse 1,27 mm, THT. 3V3 GND SDA SCL XSHUT, Platinchen mit VL53L0X')
+for i, (ref, side, xs, ir, rref) in enumerate([('J5', 'vorne', 'XSHUT_V', 'IR_V', 'R19'),
+                                               ('J6', 'links', 'XSHUT_L', 'IR_L', 'R20'),
+                                               ('J7', 'rechts', 'XSHUT_R', 'IR_R', 'R21')]):
+    part(ref, 'Connector:Conn_01x06_Socket', f'ToF {side}', 'Connector_PinSocket_1.27mm:PinSocket_1x06_P1.27mm_Vertical', 'C22438072',
+         {'1': ir, '2': '3V3', '3': 'GND', '4': 'I2C_SDA', '5': 'I2C_SCL', '6': xs}, p(196, 26 + i * 14), ty=10.16,
+         desc='Buchse 1,27 mm, THT. IR 3V3 GND SDA SCL XSHUT, Platinchen mit VL53L0X + IR-Empfaenger')
     Rv(rref, '10k', '3V3', xs, p(208, 28 + i * 14), 'XSHUT Pull-up (ST-Empfehlung)')
 part('U8', 'Sensor_Distance:VL53L0CXV0DH1', 'VL53L4CD', 'Sensor_Distance:ST_VL53L1x', 'C3178291',
      {'1': '3V3', '2': 'GND', '3': 'GND', '4': 'GND', '5': 'XSHUT_U', '6': 'GND', '7': 'TOF_INT', '8': None,

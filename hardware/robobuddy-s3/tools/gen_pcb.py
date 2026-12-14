@@ -123,10 +123,13 @@ fix_local('J8', on_edge(True, _x, 0.0), (0, 3.65), rot_for((0, 1), OUT_LO))
 # slide switch on the high-y slant, lever (local +Y) out, body front on the edge
 _x = proj_x(False, (49.0, 45.6))
 fix_local('SW1', on_edge(False, _x, 0.0), (0, 2.85), rot_for((0, 1), OUT_HI))
-# ToF sockets: pin row along the slant, centre 2.5 mm from the edge (mock-up)
-fix_local('J6', on_edge(True, 41.5, 2.5), (0, 2.54), rot_for((0, 1), ALONG_LO))
-fix_local('J7', on_edge(False, 41.5, 2.5), (0, 2.54), rot_for((0, 1), (-ALONG_HI[0], -ALONG_HI[1])))
-fix_local('J5', (6.9, 8.5), (0, 2.54), rot_for((0, 1), (0, -1)))
+# ToF sockets: pin row along the slant, centre 2.5 mm from the edge (mock-up).
+# 1x6: pin 1 (IR) came later, on the pin-1 side; pins 2-6 (local y 1.27-6.35)
+# sit where pins 1-5 of the old 1x5 socket were, so the anchor is the centre
+# of pins 2-6 (local 3.81), not of the whole row.
+fix_local('J6', on_edge(True, 41.5, 2.5), (0, 3.81), rot_for((0, 1), ALONG_LO))
+fix_local('J7', on_edge(False, 41.5, 2.5), (0, 3.81), rot_for((0, 1), (-ALONG_HI[0], -ALONG_HI[1])))
+fix_local('J5', (6.9, 8.5), (0, 3.81), rot_for((0, 1), (0, -1)))
 # Pin 1 of every ToF socket lies on the left as seen from outside, looking at
 # the sensor: the ToF board has pin 1 on the left of its sensor face.
 # display: horizontal socket, opening (local -X) to the front, pin row on x = 17.6,

@@ -13,9 +13,9 @@ BAT JST-PH 2P,J1,JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal,C54582899
 SERVO L,J2,PinHeader_1x03_P2.54mm_Vertical,C2937625
 SERVO R,J3,PinHeader_1x03_P2.54mm_Vertical,C2937625
 DISPLAY GC9A01,J4,PinSocket_1x07_P2.54mm_Horizontal,C22438148
-ToF vorne,J5,PinSocket_1x05_P1.27mm_Vertical,C22438071
-ToF links,J6,PinSocket_1x05_P1.27mm_Vertical,C22438071
-ToF rechts,J7,PinSocket_1x05_P1.27mm_Vertical,C22438071
+ToF vorne,J5,PinSocket_1x06_P1.27mm_Vertical,C22438072
+ToF links,J6,PinSocket_1x06_P1.27mm_Vertical,C22438072
+ToF rechts,J7,PinSocket_1x06_P1.27mm_Vertical,C22438072
 USB-C,J8,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948
 LINIE,J9,JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,C160405
 1u,L1,L_Sunlord_MWSA0402S,C408332

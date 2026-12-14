@@ -2,7 +2,7 @@
 
 Neue Variante neben dem Powerboard für die Kinder (`../powerboard/`). 10–15 Stück, von Gregor gebaut, fertig bestückt. Die Teilnehmer steuern und programmieren nur noch.
 
-Stand: 13.12.2026. Schaltplan Rev 0.1: `robobuddy-s3.kicad_sch` (PDF daneben), erzeugt von `tools/gen_lib.py` + `tools/gen_fp.py` + `tools/gen_sch.py`. ERC: 0 Fehler, 2 Warnungen (LSM6 SA0/SDx an GND, gewollt). Platinchen: `tof/`, `linie/` (aus `tools/gen_sch_platinchen.py`), ERC je 0. **Layout fertig:** Hauptplatine 4 Lagen, alles verbunden, DRC 0 Fehler (10 Warnungen „starved thermal“, unkritisch: die Pads hängen zusätzlich über Bahnen/Vias an GND). Platinchen DRC 0. Bild: `layout.png` (oben, In2, unten gespiegelt). Fertigungsdaten: `fertigung/`.
+Stand: 13.12.2026. Schaltplan Rev 0.1: `robobuddy-s3.kicad_sch` (PDF daneben), erzeugt von `tools/gen_lib.py` + `tools/gen_fp.py` + `tools/gen_sch.py`. ERC: 0 Fehler, 2 Warnungen (LSM6 SA0/SDx an GND, gewollt). Platinchen: `tof/`, `linie/` (aus `tools/gen_sch_platinchen.py`), ERC je 0. Seit 14.12.2026 mit IR-Empfänger auf den ToF-Platinchen (siehe Mechanik und Layout). **Layout fertig:** Hauptplatine 4 Lagen, alles verbunden, DRC 0 Fehler (10 Warnungen „starved thermal“, unkritisch: die Pads hängen zusätzlich über Bahnen/Vias an GND). Platinchen DRC 0. Bild: `layout.png` (oben, In2, unten gespiegelt). Fertigungsdaten: `fertigung/`.
 
 ## Ziele
 
@@ -38,6 +38,7 @@ Jetzt:
 | 3× VL53L0X | Abstand vorne, links, rechts (bis 2 m) | C91199 | 2,55 $ |
 | VL53L4CD | Abstand unten, Tischkante (misst ab 1 mm, der Boden ist nur ~27 mm entfernt) | C3178291 | 2,70 $ |
 | LSM6DS3TR-C | Lage, Stoß, Drehen | C967633 | 1,32 $ |
+| 3× IRM-H638T/TR2 | IR-Empfänger 38 kHz auf den ToF-Platinchen (Ladestation finden, Fernbedienung) | C91447 | 0,25 $ |
 | MP34DT05TR-A | PDM-Mikrofon (222 auf Lager, reicht für 15) | C2688664 | 1,91 $ |
 | 3× ITR8307 | Liniensensor | C81632 | 0,11 $ |
 | TJ-S1615SW6TGLCCYRGB-A5 | Status-LED RGB, gemeinsame Anode an 3V3, 3× PWM | C273610 | 0,10 $ |
@@ -58,7 +59,8 @@ ToF, IMU und Mikrofon gibt es bei JLC nur mit **Standard-PCBA**.
 - **ToF unten:** Auf der Unterseite der Hauptplatine, schaut durch ein Loch in der Bodenplatte.
 - **Bodenfreiheit** (aus CAD): Rad Ø 41 mit O-Ring, Achse des Servos ca. 6–7 mm über der Unterkante des Unterteils, also vorne **ca. 13–14 mm** Luft unter dem Unterteil. Hinten hält das Schleifrad (DragH) die Unterkante 12 mm über dem Boden. Die Unterseite der Hauptplatine liegt damit ca. **27 mm** über dem Boden.
 - **Liniensensor:** Der ITR8307 sieht nur wenige mm weit. Eigenes Platinchen unter dem Unterteil vorne, Sensoren ca. 3 mm über dem Boden (hängt also ~10 mm unter dem Unterteil). Kabel durch das vorhandene Kabelloch (Ø 7 bei x 6,5 / y 30). **Der JST-SH-Stecker ist ca. 7 × 2,9 mm (Diagonale 7,6): Loch auf ca. 9 mm vergrößern.** Kabel 1:1 (Pin 1 auf Pin 1), also gleichseitig konfektioniert, nicht gekreuzt.
-- **Steckverbinder Platinchen:** ToF-Platinchen mit Stiftleiste 1,27 mm gewinkelt (C22438191), Hauptplatine mit Buchse 1,27 mm senkrecht (C22438071). Beide THT.
+- **Steckverbinder Platinchen:** ToF-Platinchen mit Stiftleiste 1×6 1,27 mm gewinkelt (C22438192), Hauptplatine mit Buchse 1×6 1,27 mm senkrecht (C22438072). Beide THT. Pinfolge: 1 IR, 2 3V3, 3 GND, 4 SDA, 5 SCL, 6 XSHUT. Pin 1 kam mit dem IR-Empfänger dazu, Pins 2–6 liegen genau da, wo vorher 1–5 lagen.
+- **IR-Empfänger** (14.12.2026): je ein IRM-H638T auf allen drei ToF-Platinchen, über dem ToF-Sensor, schaut wie dieser senkrecht aus dem Platinchen (vorne, schräg links und rechts). Kuppel Ø 3 mm, steht 4 mm vor der Platine. Das Oberteil braucht dafür je ein **zweites Loch (ca. Ø 4) über dem ToF-Loch** oder ein gemeinsames Fenster. Gedacht für eine Ladestation mit zwei IR-LEDs, die links und rechts verschiedene Codes senden (wie bei Saugrobotern), und für TV-Fernbedienungen (NEC, RC5). Der ToF-Sensor sendet selbst 940 nm, aber nicht mit 38 kHz moduliert; ob der Empfänger das ignoriert, am Muster prüfen.
 
 ## GPIO-Belegung
 
@@ -68,6 +70,7 @@ Nach dem Layout gewählt (13.12.2026): Jede Pad-Reihe des ESP bedient die Teile 
 |---|---|
 | 0 | BOOT-Taster (Strapping) |
 | 1 | XSHUT ToF rechts |
+| 3 | IR-Empfänger rechts (Strapping nur für die JTAG-Wahl per eFuse, unkritisch) |
 | 2, 35 | Servo rechts, links |
 | 4 | Summer (PWM über NPN) |
 | 5, 6 | Mikrofon PDM CLK, DATA |
@@ -78,11 +81,12 @@ Nach dem Layout gewählt (13.12.2026): Jede Pad-Reihe des ESP bedient die Teile 
 | 18, 37, 47 | XSHUT ToF vorne, links, unten |
 | 19, 20 | USB D−, D+ |
 | 21 | IMU INT1 |
-| 33 | Interrupt ToF unten (die Platinchen haben nur 5 Pins: 3V3 GND SDA SCL XSHUT) |
+| 33 | Interrupt ToF unten (die Platinchen führen den ToF-Interrupt nicht heraus: 6 Pins IR 3V3 GND SDA SCL XSHUT) |
 | 36 | SERVO_EN (Boost an) |
 | 38, 39, 40 | Status-LED rot, grün, blau (aktiv low) |
+| 41, 42 | IR-Empfänger links, vorne (aktiv low, Pull-up im Empfänger) |
 | 43, 44 | UART an Testpunkten |
-| frei | 26, 34, 41, 42, 48. 3, 45, 46 (Strapping) nicht belegt |
+| frei | 26, 34, 48. 45, 46 (Strapping) nicht belegen: 45 high beim Start schaltet den Flash auf 1,8 V |
 
 ## Idee: Roboter unterhalten sich per Piepsen
 
@@ -98,13 +102,14 @@ Die Roboter schicken sich kurze Nachrichten als Töne. Dafür muss an der Hardwa
 ## Layout
 
 - Hauptplatine: `tools/gen_pcb.py` (Platzierung), `tools/route.py` (Freerouting, `ROUTE_VARIANTS=n`), `tools/maze.py` (Rest). Bilder: `tools/render_place.py`.
-- Platinchen: `tools/gen_pcb_platinchen.py`, platziert und geroutet in einem Lauf. ToF 10 × 10 mm (JLC bestückt erst ab 10 × 10; ursprünglich 7,5 breit, die 2,5 mm kamen auf der Pin-1-Seite dazu, Sensor und Stecker blieben, wo sie waren), Linie 26 × 14 mm (Mock-up 10 mm, nach hinten länger für den Stecker; Sensoren sitzen in Aussparungen, Footprint `Everlight_ITR8307`).
+- Platinchen: `tools/gen_pcb_platinchen.py`, platziert und geroutet in einem Lauf. ToF 10 × 12,5 mm (JLC bestückt erst ab 10 × 10; ursprünglich 7,5 × 10, die 2,5 mm Breite kamen auf der Pin-1-Seite dazu, die 2,5 mm Höhe oben für den IR-Empfänger; Kondensatoren und RC-Filter sitzen hinten). Das Platinchen ragt damit 2,5 mm höher; die seitlichen sitzen im hinteren, niedrigen Teil des Oberteils, dort am neuen Oberteil die Höhe prüfen, Linie 26 × 14 mm (Mock-up 10 mm, nach hinten länger für den Stecker; Sensoren sitzen in Aussparungen, Footprint `Everlight_ITR8307`).
 - Fertigung: `tools/export_jlc.py` schreibt Gerber/BOM/CPL für alle drei Platinen nach `fertigung/`.
 - ESP sitzt bei y 32,4 (nicht mittig), sonst stößt er an die Taster.
 - **Hauptplatine 4 Lagen** (F.Cu, In1 = GND-Fläche, In2 = Signale, B.Cu). Auf 2 Lagen blieben an der ESP-Vorderkante 7 Verbindungen offen (Display-Bus, I²C, USB und ToF unten liegen dort übereinander). Mehrkosten bei JLC für 15 Stück nur wenige Euro, dafür durchgehende Masse unter ESP und Servo-Leitungen. Platinchen bleiben 2-lagig.
 - USB-Kreuzung an J8 (A6/B6, A7/B7) und die CC-Vias sind fest vorverlegt (`usb_fanout()` in `gen_pcb.py`), das kann der Autorouter nicht.
 - Routing-Kette: Freerouting → `maze.py` (Gitter-Router) → Aufräumen (DRC-Fehler raus, neu verlegen) → Rip-up (nur übernehmen, wenn danach weniger offen) → Leistungsbahnen verbreitern → GND oben + Vias. Ein Lauf ≈ 30 min.
 - Unterseite: ToF unten (U8), Linien-Stecker J9, Testpunkte TP1–8 im Raster unter dem ESP, LED-Widerstände R28–R30 neben dem Passstift.
+- **Nachtrag IR (14.12.2026), von Hand statt neu generiert:** Buchsen J5–J7 auf 1×6 getauscht (Pins 2–6 auf den alten Positionen), R19 (XSHUT-Pull-up vorne) saß auf dem neuen Pin 1 von J5 und ist nach (124,8 / 120,1) gewandert, die drei IR-Leitungen und was dabei im Weg lag neu mit `maze.py` verlegt. DRC 0 Fehler, alles verbunden; neu ist eine Courtyard-Warnung C14/J5 (Sperrflächen berühren sich, zwischen den Bauteilen bleiben ca. 0,9 mm). `gen_pcb.py` + Routing-Kette würden ein anderes Layout ergeben. `maze.py` setzt jetzt keine Vias mehr in SMD-Pads und hält die lokale Lochfreiheit (H1: 0,5 mm) ein.
 - Antennen-Sperrfläche ab x 54,1 (letzte ESP-Pads enden bei 53,9), auf allen 4 Lagen.
 
 ## Offen
@@ -127,4 +132,4 @@ Die Roboter schicken sich kurze Nachrichten als Töne. Dafür muss an der Hardwa
 15. **JLC-Drehung:** `JLC_ROTATION` stammt vom Powerboard. Neue Teile (ESP, LSM6, Mikrofon, LED, Summer, Taster, ITR8307, Stecker) und alle Teile unten im JLC-Viewer prüfen.
 16. **Akkustecker J1** zeigt nach −y (zur rechten Seite des Roboters, von vorne). Kabel-Länge am Muster prüfen.
 17. **4 Lagen** statt 2 für die Hauptplatine (siehe Layout). Falls es doch 2 Lagen sein sollen: Display-Bus und I²C neu sortieren oder den ToF unten nach vorne verlegen.
-
+18. **IR-Empfänger:** JLC-Drehung des IRM-H638T im Viewer prüfen (Kuppel zur Oberkante des Platinchens). Oberteil: Löcher für die Kuppeln. Bilder (`layout.png`, `render_*.png`) zeigen noch den Stand ohne IR.

@@ -3,10 +3,11 @@
 
     python3 hardware/robobuddy-s3/tools/gen_pcb_platinchen.py
 
-Placement by hand, tracks by Freerouting (small boards, a few seconds),
+Placement by hand, tracks by Freerouting (small boards, a few seconds;
+without Freerouting by maze.py),
 GND pour on both sides.
 
-ToF board, 10 x 10 mm, stands upright behind its hole in the shell. Front
+ToF board, 10 x 12.5 mm, stands upright behind its hole in the shell. Front
 (F side) = sensor face, KiCad top = up. The right-angle 1.27 mm header sits
 on the back (B side), its pins leave through the bottom edge into the socket
 J5/J6/J7 of the main board. Pin 1 is on the left as seen from the front; the
@@ -33,16 +34,22 @@ import route  # noqa: E402
 mm = pcbnew.FromMM
 
 BOARDS = {
-    # 10 x 10: JLC assembles nothing below 10 x 10 mm. Was 7.5 wide; the
-    # extra 2.5 mm are all on the pin-1 side (low X), so sensor and header
-    # stay where they were and the board edge on the pin-5 side does not
-    # move closer to the left side wall (front ToF J5).
-    'tof': dict(size=(10.0, 10.0), parts={
-        'U1': (6.25, 5.0, 0, False),
-        'C1': (4.4, 1.3, 0, False),
-        'C2': (8.05, 1.4, 0, False),
-        'J1': ('header', 8.8, False, 6.25),
-    }, holes=[], text=('ToF', 6.25, 2.0)),
+    # 10 x 12.5. JLC assembles nothing below 10 x 10 mm. Was 7.5 x 10: the
+    # extra 2.5 mm of width are all on the pin-1 side (low X), so sensor and
+    # header stayed where they were and the board edge on the XSHUT side does
+    # not move closer to the left side wall (front ToF J5). Then the IR
+    # receiver U2 came on top (2.5 mm more height, everything else moved down by
+    # 2.5) and the header got pin 1 (IR) on the low-X side: pins 2-6 sit where
+    # pins 1-5 were. The passives went to the back, the receiver needs the room.
+    'tof': dict(size=(10.0, 12.5), parts={
+        'U1': (6.25, 7.5, 0, False),
+        'U2': (5.0, 2.8, 0, False),
+        'C1': (2.6, 4.8, 0, True),
+        'C2': (2.6, 2.4, 0, True),
+        'R1': (7.6, 4.8, 0, True),
+        'C3': (7.6, 2.4, 0, True),
+        'J1': ('header', 11.3, False, 5.615),
+    }, holes=[], text=('ToF', 5.0, 7.4), stitch=[(0.8, 0.8), (9.2, 0.8), (0.8, 8.0), (9.2, 8.0)]),
     'linie': dict(size=(26.0, 14.0), parts={
         # sensors on the bottom, their bodies sit in the cutouts of the footprint
         'U1': (7.0, 5.0, 0, True), 'U2': (13.0, 5.0, 0, True), 'U3': (19.0, 5.0, 0, True),
@@ -64,7 +71,8 @@ def header_orientation(fp, row_y, centre_x):
     for rot in (0, 90, 180, 270):
         fp.SetOrientationDegrees(rot)
         fp.SetPosition(pcbnew.VECTOR2I(0, 0))
-        p1, p5 = fp.FindPadByNumber('1').GetPosition(), fp.FindPadByNumber('5').GetPosition()
+        last = str(max(int(p.GetNumber()) for p in fp.Pads()))
+        p1, p5 = fp.FindPadByNumber('1').GetPosition(), fp.FindPadByNumber(last).GetPosition()
         box = fp.GetCourtyard(pcbnew.B_CrtYd).BBox()
         if p5.x - p1.x > mm(5) and abs(p5.y - p1.y) < mm(0.01) and box.GetBottom() > p1.y + mm(3):
             fp.SetPosition(pcbnew.VECTOR2I(mm(centre_x) - (p1.x + p5.x) // 2, mm(row_y) - p1.y))
@@ -152,10 +160,13 @@ def build(name, spec):
     board.Add(t)
     board.Save(pcb)
 
-    # route: Freerouting on the bare board, then GND pours on both sides
+    # route: Freerouting on the bare board, then GND pours on both sides.
+    # Without Freerouting (java + jar): pours first, then the grid router.
     board = pcbnew.LoadBoard(pcb)
-    with tempfile.TemporaryDirectory() as d:
-        route.import_ses(board, route.freeroute(board, d, name, 0.25, 30))
+    use_fr = os.path.exists(route.JAR)
+    if use_fr:
+        with tempfile.TemporaryDirectory() as d:
+            route.import_ses(board, route.freeroute(board, d, name, 0.25, 30))
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
@@ -169,8 +180,24 @@ def build(name, spec):
             o.Append(mm(x), mm(y))
         o.Inflate(mm(-0.4), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, mm(0.01))
         board.Add(z)
+    # GND vias that tie the two pours together where they would not touch
+    # otherwise (placed by hand in free spots; the DRC below must stay clean)
+    stitch = []
+    for x, y in spec.get('stitch', []):
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+        v.SetWidth(mm(0.5))
+        v.SetDrill(mm(0.3))
+        v.SetNet(board.FindNet('/GND'))
+        board.Add(v)
+        stitch.append(v)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(pcb, board)
+    if not use_fr:
+        import maze
+        maze.PCB, maze.LAYERS = pcb, (pcbnew.F_Cu, pcbnew.B_Cu)
+        for _ in range(3):
+            maze.finish(board)
     rep = route.drc_report(pcb)
     kinds = {}
     for v in rep['violations']:
@@ -179,8 +206,10 @@ def build(name, spec):
 
 
 def main():
+    # optional: names of the boards to build (default: all)
     for name, spec in BOARDS.items():
-        build(name, spec)
+        if len(sys.argv) == 1 or name in sys.argv[1:]:
+            build(name, spec)
 
 
 if __name__ == '__main__':

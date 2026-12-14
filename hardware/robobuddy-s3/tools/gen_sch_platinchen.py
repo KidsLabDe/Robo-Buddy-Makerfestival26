@@ -28,10 +28,11 @@ def board(name, title, paper, flags, flag_at, notes, parts):
 
 
 # --- ToF-Platinchen ---------------------------------------------------------
-# Steht senkrecht hinter einem Loch in der Wand. Der Sensor schaut senkrecht
-# aus der Platine heraus. Gewinkelte Stiftleiste 1,27 mm an der Unterkante,
-# gesteckt in die Buchse J5/J6/J7 der Hauptplatine. XSHUT- und I2C-Pull-ups
-# sitzen auf der Hauptplatine. GPIO1 (Interrupt) bleibt offen.
+# Steht senkrecht hinter einem Loch in der Wand. Sensor und IR-Empfaenger
+# schauen senkrecht aus der Platine heraus. Gewinkelte Stiftleiste 1,27 mm an
+# der Unterkante, gesteckt in die Buchse J5/J6/J7 der Hauptplatine. XSHUT- und
+# I2C-Pull-ups sitzen auf der Hauptplatine. GPIO1 (Interrupt) bleibt offen.
+# Pin 1 (IR) kam spaeter dazu: Pins 2-6 liegen da, wo vorher 1-5 lagen.
 def tof():
     g.part('U1', 'Sensor_Distance:VL53L0CXV0DH1', 'VL53L0X', 'Sensor_Distance:ST_VL53L1x', 'C91199',
            {'1': '3V3', '2': 'GND', '3': 'GND', '4': 'GND', '5': 'XSHUT', '6': 'GND', '7': None, '8': None,
@@ -40,8 +41,13 @@ def tof():
                 '9 SDA, 10 SCL, 11 AVDD')
     g.Cv('C1', '100n', '3V3', 'GND', g.p(4, 10))
     g.Cv('C2', '4.7u', '3V3', 'GND', g.p(4, 20))
-    g.part('J1', 'Connector:Conn_01x05_Pin', 'HAUPTPLATINE', 'Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Horizontal', 'C22438191',
-           {'1': '3V3', '2': 'GND', '3': 'I2C_SDA', '4': 'I2C_SCL', '5': 'XSHUT'}, g.p(40, 14), ty=8.89,
+    g.part('U2', 'Interface_Optical:IRM-H6xxT', 'IRM-H638T', 'OptoDevice:Everlight_IRM-H6xxT', 'C91447',
+           {'1': 'GND', '2': 'GND', '3': 'IR', '4': 'VCC_IR'}, g.p(20, 30), ty=7.62,
+           desc='IR-Empfaenger 38 kHz, Ausgang aktiv low mit internem Pull-up. Ladestation/Fernbedienung')
+    g.Rv('R1', '100', '3V3', 'VCC_IR', g.p(8, 28), 'RC-Filter IR-Empfaenger (Datenblatt 47-220 Ohm)')
+    g.Cv('C3', '4.7u', 'VCC_IR', 'GND', g.p(12, 34), 'RC-Filter IR-Empfaenger (Datenblatt >= 2,2 uF)')
+    g.part('J1', 'Connector:Conn_01x06_Pin', 'HAUPTPLATINE', 'Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Horizontal', 'C22438192',
+           {'1': 'IR', '2': '3V3', '3': 'GND', '4': 'I2C_SDA', '5': 'I2C_SCL', '6': 'XSHUT'}, g.p(40, 14), ty=10.16,
            desc='Stiftleiste 1,27 mm gewinkelt, THT, in Buchse J5/J6/J7 der Hauptplatine')
 
 
@@ -70,7 +76,7 @@ def linie():
 
 
 if __name__ == '__main__':
-    board('tof', 'MF26 RoboBuddy S3 - ToF-Platinchen', 'A5', ['3V3', 'GND'], (4, 30),
-          [(g.p(2, 5), 'VL53L0X, 3x: vorne, links, rechts')], tof)
+    board('tof', 'MF26 RoboBuddy S3 - ToF-Platinchen', 'A5', ['3V3', 'GND', 'VCC_IR'], (4, 30),
+          [(g.p(2, 5), 'VL53L0X + IR-Empfaenger, 3x: vorne, links, rechts')], tof)
     board('linie', 'MF26 RoboBuddy S3 - Liniensensor', 'A4', [], (16, 34),
           [(g.p(20, 32), '3x ITR8307, Bauteile zeigen zum Boden')], linie)
