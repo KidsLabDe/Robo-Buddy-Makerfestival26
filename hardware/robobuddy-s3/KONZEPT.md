@@ -98,7 +98,7 @@ Die Roboter schicken sich kurze Nachrichten als Töne. Dafür muss an der Hardwa
 ## Layout
 
 - Hauptplatine: `tools/gen_pcb.py` (Platzierung), `tools/route.py` (Freerouting, `ROUTE_VARIANTS=n`), `tools/maze.py` (Rest). Bilder: `tools/render_place.py`.
-- Platinchen: `tools/gen_pcb_platinchen.py`, platziert und geroutet in einem Lauf. ToF 7,5 × 10 mm, Linie 26 × 14 mm (Mock-up 10 mm, nach hinten länger für den Stecker; Sensoren sitzen in Aussparungen, Footprint `Everlight_ITR8307`).
+- Platinchen: `tools/gen_pcb_platinchen.py`, platziert und geroutet in einem Lauf. ToF 10 × 10 mm (JLC bestückt erst ab 10 × 10; ursprünglich 7,5 breit, die 2,5 mm kamen auf der Pin-1-Seite dazu, Sensor und Stecker blieben, wo sie waren), Linie 26 × 14 mm (Mock-up 10 mm, nach hinten länger für den Stecker; Sensoren sitzen in Aussparungen, Footprint `Everlight_ITR8307`).
 - Fertigung: `tools/export_jlc.py` schreibt Gerber/BOM/CPL für alle drei Platinen nach `fertigung/`.
 - ESP sitzt bei y 32,4 (nicht mittig), sonst stößt er an die Taster.
 - **Hauptplatine 4 Lagen** (F.Cu, In1 = GND-Fläche, In2 = Signale, B.Cu). Auf 2 Lagen blieben an der ESP-Vorderkante 7 Verbindungen offen (Display-Bus, I²C, USB und ToF unten liegen dort übereinander). Mehrkosten bei JLC für 15 Stück nur wenige Euro, dafür durchgehende Masse unter ESP und Servo-Leitungen. Platinchen bleiben 2-lagig.

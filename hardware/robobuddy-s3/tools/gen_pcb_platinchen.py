@@ -6,7 +6,7 @@
 Placement by hand, tracks by Freerouting (small boards, a few seconds),
 GND pour on both sides.
 
-ToF board, 7.5 x 10 mm, stands upright behind its hole in the shell. Front
+ToF board, 10 x 10 mm, stands upright behind its hole in the shell. Front
 (F side) = sensor face, KiCad top = up. The right-angle 1.27 mm header sits
 on the back (B side), its pins leave through the bottom edge into the socket
 J5/J6/J7 of the main board. Pin 1 is on the left as seen from the front; the
@@ -33,12 +33,16 @@ import route  # noqa: E402
 mm = pcbnew.FromMM
 
 BOARDS = {
-    'tof': dict(size=(7.5, 10.0), parts={
-        'U1': (3.75, 5.0, 0, False),
-        'C1': (1.9, 1.3, 0, False),
-        'C2': (5.55, 1.4, 0, False),
-        'J1': ('header', 8.8, False),
-    }, holes=[], text=('ToF', 3.75, 2.0)),
+    # 10 x 10: JLC assembles nothing below 10 x 10 mm. Was 7.5 wide; the
+    # extra 2.5 mm are all on the pin-1 side (low X), so sensor and header
+    # stay where they were and the board edge on the pin-5 side does not
+    # move closer to the left side wall (front ToF J5).
+    'tof': dict(size=(10.0, 10.0), parts={
+        'U1': (6.25, 5.0, 0, False),
+        'C1': (4.4, 1.3, 0, False),
+        'C2': (8.05, 1.4, 0, False),
+        'J1': ('header', 8.8, False, 6.25),
+    }, holes=[], text=('ToF', 6.25, 2.0)),
     'linie': dict(size=(26.0, 14.0), parts={
         # sensors on the bottom, their bodies sit in the cutouts of the footprint
         'U1': (7.0, 5.0, 0, True), 'U2': (13.0, 5.0, 0, True), 'U3': (19.0, 5.0, 0, True),
@@ -52,9 +56,9 @@ BOARDS = {
 }
 
 
-def header_orientation(fp, row_y, width):
+def header_orientation(fp, row_y, centre_x):
     """Right-angle header on the back: row along +X with pad 1 left, pins
-    pointing down (+Y) past the bottom edge, centred on the board."""
+    pointing down (+Y) past the bottom edge, centred on centre_x."""
     if not fp.IsFlipped():
         fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     for rot in (0, 90, 180, 270):
@@ -63,7 +67,7 @@ def header_orientation(fp, row_y, width):
         p1, p5 = fp.FindPadByNumber('1').GetPosition(), fp.FindPadByNumber('5').GetPosition()
         box = fp.GetCourtyard(pcbnew.B_CrtYd).BBox()
         if p5.x - p1.x > mm(5) and abs(p5.y - p1.y) < mm(0.01) and box.GetBottom() > p1.y + mm(3):
-            fp.SetPosition(pcbnew.VECTOR2I(mm(width / 2) - (p1.x + p5.x) // 2, mm(row_y) - p1.y))
+            fp.SetPosition(pcbnew.VECTOR2I(mm(centre_x) - (p1.x + p5.x) // 2, mm(row_y) - p1.y))
             return
     sys.exit('header orientation not found')
 
@@ -113,7 +117,7 @@ def build(name, spec):
         fps[ref] = fp
         p = spec['parts'][ref]
         if p[0] == 'header':
-            header_orientation(fp, p[1], w)
+            header_orientation(fp, p[1], p[3] if len(p) > 3 else w / 2)
             # its silkscreen outline sits on the pins that stick out of the
             # edge: move it to Fab (Remove() upsets KiCad 10's Python binding)
             for gr in list(fp.GraphicalItems()):

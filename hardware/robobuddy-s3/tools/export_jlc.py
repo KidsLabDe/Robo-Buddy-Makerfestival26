@@ -49,6 +49,7 @@ JLC_ROTATION = {
     'C2869734': 270,  # LM66100, SC-70-6
     'C16581': 270,    # TP4056, ESOP-8
     'C49851': 270,    # INA226, VSSOP-10
+    'C91199': 180,    # VL53L0X, ST_VL53L1x footprint (JLC viewer 14 Dec 2026: model pin 1 opposite)
 }
 LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
 
