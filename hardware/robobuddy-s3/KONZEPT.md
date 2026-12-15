@@ -4,6 +4,8 @@ Neue Variante neben dem Powerboard für die Kinder (`../powerboard/`). 10–15 S
 
 **Stand 15.12.2026 · Rev. 0.2 Astra · Musterentwurf.** [Prüfung und Kosten](Pruefbericht-S3-Rev02.md) · [Schaltplan](robobuddy-s3.pdf) · [Material für 15 Sets](Bedarf-15-Sets.csv). Die Platine ist elektrisch noch nicht am Muster getestet. Die bisherigen 3D-Bilder, Gehäuse und das C6-Programm passen nicht zu dieser Revision.
 
+**Nächster Entwurf · Rev. 0.3 geplant.** [Umsetzungsauftrag für Claude Code](CLAUDE-HANDOFF-S3-Rev03.md). Die aktuellen KiCad- und Fertigungsdateien bleiben Rev. 0.2.
+
 ## Ziele
 
 - SMD und durchgesteckte Stecker von JLC bestücken lassen. Von Hand nur noch **stecken**: Display, Servos, Akku, Sensor-Platinchen.
@@ -64,7 +66,15 @@ Die Maße und Vorschläge hier dokumentieren die ursprüngliche Planung. Für Re
 - **Steckverbinder Platinchen:** ToF-Platinchen mit Stiftleiste 1×6 1,27 mm gewinkelt (C22438192), Hauptplatine mit Buchse 1×6 1,27 mm senkrecht (C22438072). Beide THT. Pinfolge: 1 IR, 2 3V3, 3 GND, 4 SDA, 5 SCL, 6 XSHUT. Pin 1 kam mit dem IR-Empfänger dazu, Pins 2–6 liegen genau da, wo vorher 1–5 lagen.
 - **IR-Empfänger** (14.12.2026): je ein IRM-H638T auf allen drei ToF-Platinchen, über dem ToF-Sensor, schaut wie dieser senkrecht aus dem Platinchen (vorne, schräg links und rechts). Kuppel Ø 3 mm, steht 4 mm vor der Platine. Das Oberteil braucht dafür je ein **zweites Loch (ca. Ø 4) über dem ToF-Loch** oder ein gemeinsames Fenster. Gedacht für eine Ladestation mit zwei IR-LEDs, die links und rechts verschiedene Codes senden (wie bei Saugrobotern), und für TV-Fernbedienungen (NEC, RC5). Der ToF-Sensor sendet selbst 940 nm, aber nicht mit 38 kHz moduliert; ob der Empfänger das ignoriert, am Muster prüfen.
 
-## GPIO-Belegung
+## Geplante Erweiterungen für Rev. 0.3
+
+**Drei einzeln ansteuerbare IR-Sender.** Jede der drei identischen ToF-Platinen bekommt neben dem vorhandenen IRM-H638T eine 940-nm-LED mit eigenem Treiber. Der ESP sendet kurze modulierte 38-kHz-Pakete nach vorne, links oder rechts. Damit können sich Roboter mit einer Kennung melden, aufeinander reagieren oder als Fernbedienung dienen. Der Empfängerkanal gibt einen groben Richtungshinweis. Reflexionen und die bisher schräg nach hinten gerichteten Seitenmodule begrenzen die Genauigkeit. Die LEDs der Linienplatine und die ToF-Laser behalten ihre Messaufgaben.
+
+**Zwei kapazitive Berührungsflächen.** Links und rechts auf der Oberseite der Hauptplatine je eine isolierte Kupferfläche für die Touch-Eingänge des S3 vorsehen. Einzelne Berührung, beide zusammen, langes Halten und die Reihenfolge links/rechts lassen sich in der Software unterscheiden. Beispiele sind ein Blick zur berührten Seite oder eine Schlafanimation. Die Erkennung durch Kunststoff muss am Muster geprüft werden. Keine Fahrbewegung allein durch Berührung auslösen.
+
+**Auswirkung auf die Platine.** Der Vorschlag erweitert die drei ToF-Stecker auf sieben Kontakte und verlegt die vier XSHUT-Leitungen auf einen I²C-Portexpander. Die folgende Tabelle dokumentiert weiter Rev. 0.2. Die vorgeschlagenen Änderungen, Tests und Kostenpositionen stehen im [Umsetzungsauftrag](CLAUDE-HANDOFF-S3-Rev03.md).
+
+## GPIO-Belegung der Rev. 0.2
 
 Nach dem Layout gewählt (13.12.2026): Jede Pad-Reihe des ESP bedient die Teile auf ihrer Seite.
 
