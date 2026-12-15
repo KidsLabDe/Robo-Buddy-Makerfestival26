@@ -14,14 +14,14 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(PROJ, '..', 'powerboard', 'tools'))
+sys.path.append(os.path.join(PROJ, '..', 'powerboard', 'tools'))   # only for sexp.py; local modules first
 
 from sexp import Sym, dump, find, find1, parse  # noqa: E402
 
 KICAD_SYMS = '/usr/share/kicad/symbols'
 PROJECT = 'robobuddy-s3'
 TITLE = 'MF26 RoboBuddy S3'
-REV = '0.2-Astra'
+REV = '0.3'
 PAPER = 'A2'
 OUTDIR = PROJ  # Platinchen setzen das um, siehe gen_sch_platinchen.py
 LIBNAME = 'robobuddy-s3'
@@ -59,7 +59,7 @@ def C(ref, value, a, b, at, fp=C0603, lcsc='', desc=''):
 
 LCSC = {'22': 'C23345', '100n': 'C14663', '1u': 'C15849', '4.7u': 'C1779', '10u': 'C15850', '22u': 'C45783',
         '220': 'C22962', '1k': 'C21190', '2.2k': 'C4190', '5.1k': 'C23186', '10k': 'C25804',
-        '100k': 'C25803', '1M': 'C22935', '100': 'C22775', '750k': 'C23240', '220p': 'C1603'}
+        '100k': 'C25803', '1M': 'C22935', '100': 'C22775', '750k': 'C23240', '220p': 'C1603', '470': 'C23179'}
 
 
 def Rv(ref, value, a, b, at, desc=''):
@@ -142,7 +142,6 @@ for ref, drain, x in [('Q11', 'SERVO_EN', 118), ('Q12', 'USB_N', 130)]:
     part(ref, 'Transistor_FET:2N7002', '2N7002', SOT23, 'C8545',
          {'1': 'VBUS', '2': 'GND', '3': drain}, p(x, 48), desc='USB steckt = Drain low')
 Rv('R36', '10k', '3V3', 'USB_N', p(138, 48))
-Rv('R37', '100k', '3V3', 'IR_R', p(141, 65), 'GPIO3 auch bei fehlendem IR-Modul definiert')
 
 # --- Power Path + Ein/Aus -------------------------------------------------
 # Fehler der ersten Charge: CE der LM66100 lag auf GND, damit sperrt sie nicht
@@ -193,12 +192,17 @@ for i, (ref, net, rref) in enumerate([('J2', 'SERVO_L', 'R13'), ('J3', 'SERVO_R'
 # --- ESP32-S3-MINI-1 ------------------------------------------------------
 # Pins chosen for the layout: the module sits at the rear, its three pad rows
 # each serve the parts on their side (front row: display in connector order).
-ESP = {'1': 'GND', '2': 'GND', '3': '3V3', '4': 'BOOT', '5': 'XSHUT_R', '6': 'SERVO_R', '7': 'IR_R',
+# Rev 0.3: XSHUT der drei Steckplatinen ueber U13 (PCA9536), XSHUT unten bleibt an
+# IO47 (Leitung zu U8 wie bisher). IO18/IO37 behalten ihre Leitung zur Buchse (jetzt
+# IR-Sender), IO34 sendet rechts. Touch an IO1/IO3 (Touch-Kanaele 1 und 3), dafuer
+# liest IO26 den rechten IR-Empfaenger. IO3 ist Strapping-Pin nur bei gebrannter
+# JTAG-eFuse.
+ESP = {'1': 'GND', '2': 'GND', '3': '3V3', '4': 'BOOT', '5': 'TOUCH_L', '6': 'SERVO_R', '7': 'TOUCH_R',
        '8': 'BUZZER', '9': 'MIC_CLK', '10': 'MIC_DATA', '11': 'LINE_IR_EN', '12': 'LINE1', '13': 'LINE2',
        '14': 'LINE3', '15': 'I2C_SDA', '16': 'I2C_SCL', '17': 'TFT_SCK', '18': 'TFT_MOSI',
-       '19': 'TFT_DC', '20': 'TFT_CS', '21': 'TFT_RST', '22': 'XSHUT_V', '23': 'MCU_DN', '24': 'MCU_DP',
-       '25': 'IMU_INT', '26': None, '27': 'XSHUT_U', '28': 'TOF_INT', '29': None, '30': 'USB_N',
-       '31': 'SERVO_L', '32': 'DRIVE_REQ', '33': 'XSHUT_L', '34': 'LED_R', '35': 'LED_G', '36': 'LED_B', '37': 'IR_L',
+       '19': 'TFT_DC', '20': 'TFT_CS', '21': 'TFT_RST', '22': 'IR_TX_V', '23': 'MCU_DN', '24': 'MCU_DP',
+       '25': 'IMU_INT', '26': 'IR_R', '27': 'XSHUT_U', '28': 'TOF_INT', '29': 'IR_TX_R', '30': 'USB_N',
+       '31': 'SERVO_L', '32': 'DRIVE_REQ', '33': 'IR_TX_L', '34': 'LED_R', '35': 'LED_G', '36': 'LED_B', '37': 'IR_L',
        '38': 'IR_V', '39': 'UART_TX', '40': 'UART_RX', '41': None, '42': 'GND', '43': 'GND', '44': None,
        '45': 'EN'}
 ESP.update({str(n): 'GND' for n in range(46, 66)})
@@ -219,20 +223,28 @@ Rv('R17', '2.2k', '3V3', 'I2C_SDA', p(190, 8), 'Pull-up SDA (INA226, IMU, 4x ToF
 Rv('R18', '2.2k', '3V3', 'I2C_SCL', p(194, 8), 'Pull-up SCL')
 
 # --- ToF: vorne, links, rechts auf Steck-Platinchen; unten direkt -------------
-for i, (ref, side, xs, ir, rref) in enumerate([('J5', 'vorne', 'XSHUT_V', 'IR_V', 'R19'),
-                                               ('J6', 'links', 'XSHUT_L', 'IR_L', 'R20'),
-                                               ('J7', 'rechts', 'XSHUT_R', 'IR_R', 'R21')]):
-    part(ref, 'Connector:Conn_01x06_Socket', f'ToF {side}', 'Connector_PinSocket_1.27mm:PinSocket_1x06_P1.27mm_Vertical', 'C22438072',
-         {'1': ir, '2': '3V3', '3': 'GND', '4': 'I2C_SDA', '5': 'I2C_SCL', '6': xs}, p(196, 26 + i * 14), ty=10.16,
-         desc='Buchse 1,27 mm, THT. IR 3V3 GND SDA SCL XSHUT, Platinchen mit VL53L0X + IR-Empfaenger')
-    Rv(rref, '10k', '3V3', xs, p(208, 28 + i * 14), 'XSHUT Pull-up (ST-Empfehlung)')
+# Pinfolge Rev 0.3: Pin 1 kam auf der Pin-1-Seite dazu (XSHUT vom Expander),
+# Pins 2-7 liegen genau da, wo vorher 1-6 lagen. Der alte XSHUT-Pin (jetzt 7)
+# ist der IR-Sender, seine Leitung zum ESP blieb liegen.
+for i, (ref, side, xs, ir, tx) in enumerate([('J5', 'vorne', 'XSHUT_V', 'IR_V', 'IR_TX_V'),
+                                             ('J6', 'links', 'XSHUT_L', 'IR_L', 'IR_TX_L'),
+                                             ('J7', 'rechts', 'XSHUT_R', 'IR_R', 'IR_TX_R')]):
+    part(ref, 'Connector:Conn_01x07_Socket', f'ToF {side}', 'Connector_PinSocket_1.27mm:PinSocket_1x07_P1.27mm_Vertical', 'C22438073',
+         {'1': xs, '2': ir, '3': '3V3', '4': 'GND', '5': 'I2C_SDA', '6': 'I2C_SCL', '7': tx}, p(196, 26 + i * 14), ty=11.43,
+         desc='Buchse 1,27 mm, THT. XSHUT IR_RX 3V3 GND SDA SCL IR_TX, Platinchen mit VL53L0X, IR-Empfaenger und IR-LED')
+# XSHUT der drei Steck-ToF ueber I2C. Kein externer Pull-up/-down: der PCA9536
+# startet mit Eingaengen und 100 k Pull-up (Sensoren an). Die Firmware schreibt
+# zuerst Ausgang = 0, dann Richtung = Ausgang, und gibt die Sensoren einzeln frei.
+part('U13', 'Interface_Expansion:PCA9536D', 'PCA9536DGKR', 'Package_SO:VSSOP-8_3x3mm_P0.65mm', 'C2649389',
+     {'1': 'XSHUT_V', '2': 'XSHUT_L', '3': 'XSHUT_R', '4': 'GND', '5': None, '6': 'I2C_SCL', '7': 'I2C_SDA',
+      '8': '3V3'}, p(210, 30), ty=7.62, desc='I2C 0x41 (fest). P0-P2 = XSHUT vorne, links, rechts. P3 frei')
+Cv('C26', '100n', '3V3', 'GND', p(222, 30))
 part('U8', 'Sensor_Distance:VL53L0CXV0DH1', 'VL53L4CD', 'Sensor_Distance:ST_VL53L1x', 'C3178291',
      {'1': '3V3', '2': 'GND', '3': 'GND', '4': 'GND', '5': 'XSHUT_U', '6': 'GND', '7': 'TOF_INT', '8': None,
       '9': 'I2C_SDA', '10': 'I2C_SCL', '11': '3V3', '12': 'GND'}, p(18, 116), ty=12.7,
      desc='ToF nach unten (Tischkante), Unterseite. VL53L4CD ist pinkompatibel zum VL53L0X')
 Cv('C20', '100n', '3V3', 'GND', p(4, 110))
 Cv('C21', '4.7u', '3V3', 'GND', p(4, 120))
-Rv('R22', '10k', '3V3', 'XSHUT_U', p(32, 108), 'XSHUT Pull-up')
 Rv('R23', '10k', '3V3', 'TOF_INT', p(36, 108), 'GPIO1 Open Drain')
 
 # --- IMU ------------------------------------------------------------------
@@ -284,6 +296,14 @@ Rv('R30', '100', 'LED_B', 'LED_BK', p(164, 126), 'Blau, Vf 2,8-3,6 V: an 3,3 V n
 part('J4', 'Connector:Conn_01x07_Socket', 'DISPLAY GC9A01', 'Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Horizontal', 'C22438148',
      {'1': '3V3', '2': 'GND', '3': 'TFT_SCK', '4': 'TFT_MOSI', '5': 'TFT_DC', '6': 'TFT_CS', '7': 'TFT_RST'},
      p(196, 116), ty=11.43, desc='Buchse 2,54 mm gewinkelt, THT. Display wird aufgesteckt')
+
+# --- Touch ----------------------------------------------------------------
+# Zwei Loetpunkte zum Anloeten einer Elektrode (Draht, Kupferfolie im Oberteil).
+# 470 Ohm in Serie nahe am ESP gegen ESD und Einkopplung.
+for i, (side, x) in enumerate([('L', 200), ('R', 212)]):
+    Rv(f'R{39 + i}', '470', f'TOUCH_{side}', f'TOUCH_{side}_PAD', p(x, 136), f'Touch {side}, nahe am ESP')
+    part(f'TP{9 + i}', 'Connector:TestPoint', f'TOUCH {side}', 'TestPoint:TestPoint_Pad_D1.0mm', '',
+         {'1': f'TOUCH_{side}_PAD'}, p(x + 6, 136), bom=False, desc='Loetpad 1 mm fuer Touch-Elektrode (duenner Draht)')
 
 # --- Testpunkte, Befestigung ----------------------------------------------
 for i, net in enumerate(['BAT+', 'GND', 'VBUS', 'VSYS', 'V5_SERVO', '3V3', 'UART_TX', 'UART_RX']):

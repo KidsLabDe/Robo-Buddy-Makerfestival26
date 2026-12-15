@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "MF26 RoboBuddy S3")
-		(rev "0.2-Astra")
+		(rev "0.3")
 		(company "KidsLab")
 		(comment 1 "Erzeugt von tools/gen_sch.py - Netze nur dort aendern")
 	)
@@ -6843,7 +6843,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x06_Socket"
+		(symbol "Connector:Conn_01x07_Socket"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -6854,7 +6854,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 7.62 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6863,7 +6863,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x06_Socket"
+			(property "Value" "Conn_01x07_Socket"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6895,7 +6895,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x06, script generated"
+			(property "Description" "Generic connector, single row, 01x07, script generated"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6938,7 +6938,20 @@
 					)
 				)
 			)
-			(symbol "Conn_01x06_Socket_1_1"
+			(symbol "Conn_01x07_Socket_1_1"
+				(polyline
+					(pts
+						(xy -1.27 7.62)
+						(xy -0.508 7.62)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(polyline
 					(pts
 						(xy -1.27 5.08)
@@ -7009,6 +7022,18 @@
 						(xy -1.27 -7.62)
 						(xy -0.508 -7.62)
 					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 7.112)
+					(mid -0.5058 7.62)
+					(end 0 8.128)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -7090,7 +7115,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 5.08 0)
+					(at -5.08 7.62 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -7108,7 +7133,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 5.08 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -7126,7 +7151,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -7144,7 +7169,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -7162,7 +7187,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -5.08 0)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_5"
 						(effects
@@ -7180,7 +7205,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -7.62 0)
+					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_6"
 						(effects
@@ -7190,6 +7215,266 @@
 						)
 					)
 					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Interface_Expansion:PCA9536D"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -8.89 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PCA9536D"
+				(at 6.35 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 25.4 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.nxp.com/docs/en/data-sheet/PCA9536.pdf"
+				(at -5.08 -43.18 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "4-bit I2C-bus and SMBus IO port, SOIC-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "i2c io port"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PCA9536D_0_1"
+				(rectangle
+					(start -10.16 5.08)
+					(end 10.16 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "PCA9536D_1_1"
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "IO0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "IO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "IO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "IO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8026,6 +8311,363 @@
 					)
 				)
 			)
+		)
+		(symbol "Connector:Conn_01x06_Socket"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x06_Socket"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x06, script generated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x06_Socket_1_1"
+				(polyline
+					(pts
+						(xy -1.27 5.08)
+						(xy -0.508 5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.54)
+						(xy -0.508 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy -0.508 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -2.54)
+						(xy -0.508 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -5.08)
+						(xy -0.508 -5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -7.62)
+						(xy -0.508 -7.62)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 4.572)
+					(mid -0.5058 5.08)
+					(end 0 5.588)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 2.032)
+					(mid -0.5058 2.54)
+					(end 0 3.048)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -0.508)
+					(mid -0.5058 0)
+					(end 0 0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -3.048)
+					(mid -0.5058 -2.54)
+					(end 0 -2.032)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -5.588)
+					(mid -0.5058 -5.08)
+					(end 0 -4.572)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -8.128)
+					(mid -0.5058 -7.62)
+					(end 0 -7.112)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
 		)
 		(symbol "Device:Buzzer"
 			(pin_names
@@ -9294,406 +9936,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector:Conn_01x07_Socket"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x07_Socket"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x07, script generated"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x07_Socket_1_1"
-				(polyline
-					(pts
-						(xy -1.27 7.62)
-						(xy -0.508 7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 5.08)
-						(xy -0.508 5.08)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 2.54)
-						(xy -0.508 2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0)
-						(xy -0.508 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -2.54)
-						(xy -0.508 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -5.08)
-						(xy -0.508 -5.08)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -7.62)
-						(xy -0.508 -7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 7.112)
-					(mid -0.5058 7.62)
-					(end 0 8.128)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 4.572)
-					(mid -0.5058 5.08)
-					(end 0 5.588)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 2.032)
-					(mid -0.5058 2.54)
-					(end 0 3.048)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -0.508)
-					(mid -0.5058 0)
-					(end 0 0.508)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -3.048)
-					(mid -0.5058 -2.54)
-					(end 0 -2.032)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -5.588)
-					(mid -0.5058 -5.08)
-					(end 0 -4.572)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -8.128)
-					(mid -0.5058 -7.62)
-					(end 0 -7.112)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 7.62 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -14171,115 +14413,6 @@
 		(uuid "a6c9bf99-bf75-5331-b6c9-d88e8e1f4e74")
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 368.3 170.18 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "01b25791-9dc3-5b64-94b1-ba5c56bf2913")
-		(property "Reference" "R37"
-			(at 370.84 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 370.84 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 368.3 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 368.3 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "GPIO3 auch bei fehlendem IR-Modul definiert"
-			(at 368.3 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25803"
-			(at 368.3 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Kit" ""
-			(at 368.3 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d83f0f3e-4006-5b55-bfed-f7a6ac0adf0f")
-		)
-		(pin "2"
-			(uuid "d8c46d8c-ad8a-5a49-80f1-cbb182e04f48")
-		)
-		(instances
-			(project "robobuddy-s3"
-				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
-					(reference "R37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "3V3"
-		(at 368.3 167.64 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8693ccd2-52ab-59d0-9c34-4fc4cc7479b2")
-	)
-	(label "IR_R"
-		(at 368.3 172.72 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0b9707a2-0b40-533a-8496-578b0fa2de57")
-	)
-	(symbol
 		(lib_id "robobuddy-s3:LM66100_ORing")
 		(at 121.92 182.88 0)
 		(unit 1)
@@ -17420,7 +17553,7 @@
 		)
 		(uuid "d1171193-af14-5518-a2cd-7043f5c6c2b8")
 	)
-	(label "XSHUT_R"
+	(label "TOUCH_L"
 		(at 401.32 88.9 180)
 		(fields_autoplaced yes)
 		(effects
@@ -17429,7 +17562,7 @@
 			)
 			(justify right)
 		)
-		(uuid "375a69f7-ee71-579b-8fab-21332572ddc3")
+		(uuid "4b9867f8-b80c-5b98-ba9c-76e51381c6a1")
 	)
 	(label "SERVO_R"
 		(at 401.32 91.44 180)
@@ -17442,7 +17575,7 @@
 		)
 		(uuid "581259b4-8b7e-5c4c-a5bb-47077c5983b2")
 	)
-	(label "IR_R"
+	(label "TOUCH_R"
 		(at 401.32 93.98 180)
 		(fields_autoplaced yes)
 		(effects
@@ -17451,7 +17584,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5d672da0-8544-5efe-8116-2e75c879a64b")
+		(uuid "1f2e5ea4-de24-5dab-a115-cf80e4a8b5d2")
 	)
 	(label "BUZZER"
 		(at 401.32 96.52 180)
@@ -17607,7 +17740,7 @@
 		)
 		(uuid "4256005a-fa6d-52b2-8c25-efcc18626b44")
 	)
-	(label "XSHUT_V"
+	(label "IR_TX_V"
 		(at 401.32 132.08 180)
 		(fields_autoplaced yes)
 		(effects
@@ -17616,7 +17749,7 @@
 			)
 			(justify right)
 		)
-		(uuid "325ee712-21a7-5920-9195-f36bd8d31f69")
+		(uuid "053f2d2f-4432-5827-b8d8-666221e9dec8")
 	)
 	(label "MCU_DN"
 		(at 431.8 88.9 0)
@@ -17651,9 +17784,16 @@
 		)
 		(uuid "6b23e99f-6dc0-5704-a1b0-a829884ad145")
 	)
-	(no_connect
-		(at 431.8 96.52)
-		(uuid "52aea0c6-f0a1-5f79-8992-d5ad70ed905a")
+	(label "IR_R"
+		(at 431.8 96.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8958cef8-4b68-5b7b-9c89-85fd113e9559")
 	)
 	(label "XSHUT_U"
 		(at 431.8 129.54 0)
@@ -17677,9 +17817,16 @@
 		)
 		(uuid "0d833d68-7e9a-59dd-acea-4fb184a9d968")
 	)
-	(no_connect
-		(at 431.8 101.6)
-		(uuid "bc3a5ed1-3c01-5257-b420-d56ee5ce3bd0")
+	(label "IR_TX_R"
+		(at 431.8 101.6 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3f598776-81f4-5ffb-9a0e-c5153afbd43e")
 	)
 	(label "USB_N"
 		(at 431.8 132.08 0)
@@ -17714,7 +17861,7 @@
 		)
 		(uuid "27747519-42a4-5bd4-85a7-083b4f6323bf")
 	)
-	(label "XSHUT_L"
+	(label "IR_TX_L"
 		(at 431.8 109.22 0)
 		(fields_autoplaced yes)
 		(effects
@@ -17723,7 +17870,7 @@
 			)
 			(justify left)
 		)
-		(uuid "548b3d82-c19b-5a4d-9aef-262005678e85")
+		(uuid "f11a2f2b-00b9-5050-80da-db252aaa9e4e")
 	)
 	(label "LED_R"
 		(at 431.8 111.76 0)
@@ -18799,7 +18946,7 @@
 		(uuid "ec5d7087-4638-5a46-8763-88d7db436abb")
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x06_Socket")
+		(lib_id "Connector:Conn_01x07_Socket")
 		(at 508 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18808,7 +18955,7 @@
 		(dnp no)
 		(uuid "86c75eff-b80f-5285-b537-0efb9788e241")
 		(property "Reference" "J5"
-			(at 508 60.96 0)
+			(at 508 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18816,14 +18963,14 @@
 			)
 		)
 		(property "Value" "ToF vorne"
-			(at 508 81.28 0)
+			(at 508 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x06_P1.27mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x07_P1.27mm_Vertical"
 			(at 508 71.12 0)
 			(effects
 				(font
@@ -18841,7 +18988,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Buchse 1,27 mm, THT. IR 3V3 GND SDA SCL XSHUT, Platinchen mit VL53L0X + IR-Empfaenger"
+		(property "Description" "Buchse 1,27 mm, THT. XSHUT IR_RX 3V3 GND SDA SCL IR_TX, Platinchen mit VL53L0X, IR-Empfaenger und IR-LED"
 			(at 508 71.12 0)
 			(effects
 				(font
@@ -18850,7 +18997,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22438072"
+		(property "LCSC" "C22438073"
 			(at 508 71.12 0)
 			(effects
 				(font
@@ -18886,6 +19033,9 @@
 		(pin "6"
 			(uuid "47b959f4-7783-5983-b69b-c964775996c1")
 		)
+		(pin "7"
+			(uuid "cbfaf77f-1b15-5f6d-bada-8e7dfd2c28a0")
+		)
 		(instances
 			(project "robobuddy-s3"
 				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
@@ -18894,6 +19044,17 @@
 				)
 			)
 		)
+	)
+	(label "XSHUT_V"
+		(at 502.92 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fa4a5605-8113-5886-9ff8-232e1ad26778")
 	)
 	(label "IR_V"
 		(at 502.92 66.04 180)
@@ -18950,7 +19111,7 @@
 		)
 		(uuid "4d440792-d375-5ac0-b5b5-a58b742060c6")
 	)
-	(label "XSHUT_V"
+	(label "IR_TX_V"
 		(at 502.92 78.74 180)
 		(fields_autoplaced yes)
 		(effects
@@ -18959,119 +19120,10 @@
 			)
 			(justify right)
 		)
-		(uuid "a62147e3-d48e-5e84-b4ea-cfb07ec6e132")
+		(uuid "7a6b1d65-ba5a-541d-bdd9-5c204b4df237")
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 538.48 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "990f8a93-dfc3-54cd-b8f1-9269d53fc4b9")
-		(property "Reference" "R19"
-			(at 541.02 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 541.02 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 538.48 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 538.48 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "XSHUT Pull-up (ST-Empfehlung)"
-			(at 538.48 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 538.48 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Kit" ""
-			(at 538.48 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e0d19f9d-b1e2-5303-bd69-4f7954942ca3")
-		)
-		(pin "2"
-			(uuid "d94843e4-1cc9-5d04-a069-b3b385691af5")
-		)
-		(instances
-			(project "robobuddy-s3"
-				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
-					(reference "R19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "3V3"
-		(at 538.48 73.66 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "99fe09dd-2dc6-5742-a261-9b9f288db271")
-	)
-	(label "XSHUT_V"
-		(at 538.48 78.74 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f01d6511-0a49-53d9-9b4c-ab90adeaf8e8")
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x06_Socket")
+		(lib_id "Connector:Conn_01x07_Socket")
 		(at 508 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -19080,7 +19132,7 @@
 		(dnp no)
 		(uuid "45a78dc9-d38c-5109-bf7b-3056b2df3fa1")
 		(property "Reference" "J6"
-			(at 508 96.52 0)
+			(at 508 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19088,14 +19140,14 @@
 			)
 		)
 		(property "Value" "ToF links"
-			(at 508 116.84 0)
+			(at 508 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x06_P1.27mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x07_P1.27mm_Vertical"
 			(at 508 106.68 0)
 			(effects
 				(font
@@ -19113,7 +19165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Buchse 1,27 mm, THT. IR 3V3 GND SDA SCL XSHUT, Platinchen mit VL53L0X + IR-Empfaenger"
+		(property "Description" "Buchse 1,27 mm, THT. XSHUT IR_RX 3V3 GND SDA SCL IR_TX, Platinchen mit VL53L0X, IR-Empfaenger und IR-LED"
 			(at 508 106.68 0)
 			(effects
 				(font
@@ -19122,7 +19174,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22438072"
+		(property "LCSC" "C22438073"
 			(at 508 106.68 0)
 			(effects
 				(font
@@ -19158,6 +19210,9 @@
 		(pin "6"
 			(uuid "1d9b36f4-f734-535b-b1ca-d47fd902eeb6")
 		)
+		(pin "7"
+			(uuid "dedda1dd-a9a3-5cf6-ae37-ef94e9470cee")
+		)
 		(instances
 			(project "robobuddy-s3"
 				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
@@ -19166,6 +19221,17 @@
 				)
 			)
 		)
+	)
+	(label "XSHUT_L"
+		(at 502.92 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "44a752c0-01f9-5bd8-88f3-6722e50f699d")
 	)
 	(label "IR_L"
 		(at 502.92 101.6 180)
@@ -19222,7 +19288,7 @@
 		)
 		(uuid "cb407dfd-f343-5393-9378-24c62e7e2526")
 	)
-	(label "XSHUT_L"
+	(label "IR_TX_L"
 		(at 502.92 114.3 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19231,119 +19297,10 @@
 			)
 			(justify right)
 		)
-		(uuid "b241beaa-9db0-5e1d-8062-51bcb7188814")
+		(uuid "abb50a80-5c13-5ed8-ae24-110bd8ce4055")
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 538.48 111.76 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b206bd0b-82d8-54d8-b65a-45a53a379ce5")
-		(property "Reference" "R20"
-			(at 541.02 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 541.02 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 538.48 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 538.48 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "XSHUT Pull-up (ST-Empfehlung)"
-			(at 538.48 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 538.48 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Kit" ""
-			(at 538.48 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8c3e09ac-d411-59c2-b828-ebc26c175d1b")
-		)
-		(pin "2"
-			(uuid "640686d8-a465-5c24-a11e-74934df08d2f")
-		)
-		(instances
-			(project "robobuddy-s3"
-				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "3V3"
-		(at 538.48 109.22 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1acc7ddc-03db-511d-a6cc-78ec85f31662")
-	)
-	(label "XSHUT_L"
-		(at 538.48 114.3 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b12dc6f5-d979-5dd7-b8eb-17673bc19b24")
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x06_Socket")
+		(lib_id "Connector:Conn_01x07_Socket")
 		(at 508 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -19352,7 +19309,7 @@
 		(dnp no)
 		(uuid "e21872af-8306-56ad-8943-c594c5f4652b")
 		(property "Reference" "J7"
-			(at 508 132.08 0)
+			(at 508 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19360,14 +19317,14 @@
 			)
 		)
 		(property "Value" "ToF rechts"
-			(at 508 152.4 0)
+			(at 508 153.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x06_P1.27mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_1.27mm:PinSocket_1x07_P1.27mm_Vertical"
 			(at 508 142.24 0)
 			(effects
 				(font
@@ -19385,7 +19342,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Buchse 1,27 mm, THT. IR 3V3 GND SDA SCL XSHUT, Platinchen mit VL53L0X + IR-Empfaenger"
+		(property "Description" "Buchse 1,27 mm, THT. XSHUT IR_RX 3V3 GND SDA SCL IR_TX, Platinchen mit VL53L0X, IR-Empfaenger und IR-LED"
 			(at 508 142.24 0)
 			(effects
 				(font
@@ -19394,7 +19351,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22438072"
+		(property "LCSC" "C22438073"
 			(at 508 142.24 0)
 			(effects
 				(font
@@ -19430,6 +19387,9 @@
 		(pin "6"
 			(uuid "fd9f4760-3c00-55da-b60c-688b51b54988")
 		)
+		(pin "7"
+			(uuid "8363e971-faab-5ced-907d-129a048ba7a6")
+		)
 		(instances
 			(project "robobuddy-s3"
 				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
@@ -19438,6 +19398,17 @@
 				)
 			)
 		)
+	)
+	(label "XSHUT_R"
+		(at 502.92 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fe4a4c55-54c7-550c-825c-d8f48058b174")
 	)
 	(label "IR_R"
 		(at 502.92 137.16 180)
@@ -19494,7 +19465,7 @@
 		)
 		(uuid "952eec24-37b9-554d-8741-54b23ec64e18")
 	)
-	(label "XSHUT_R"
+	(label "IR_TX_R"
 		(at 502.92 149.86 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19503,19 +19474,19 @@
 			)
 			(justify right)
 		)
-		(uuid "d140f594-d27d-5309-8bd4-2b90e9ff6c55")
+		(uuid "8b75e1da-2516-558f-a5c6-3ecf95d168ba")
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 538.48 147.32 0)
+		(lib_id "Interface_Expansion:PCA9536D")
+		(at 543.56 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "61bbb25e-c0ae-583f-8c9e-c3c55803534f")
-		(property "Reference" "R21"
-			(at 541.02 146.05 0)
+		(uuid "e7a63d8a-290c-5774-a2fa-705ba9d707c0")
+		(property "Reference" "U13"
+			(at 548.64 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19523,8 +19494,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 541.02 148.59 0)
+		(property "Value" "PCA9536DGKR"
+			(at 548.64 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19532,8 +19503,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 538.48 147.32 0)
+		(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
+			(at 543.56 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19542,7 +19513,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 538.48 147.32 0)
+			(at 543.56 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19550,8 +19521,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "XSHUT Pull-up (ST-Empfehlung)"
-			(at 538.48 147.32 0)
+		(property "Description" "I2C 0x41 (fest). P0-P2 = XSHUT vorne, links, rechts. P3 frei"
+			(at 543.56 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19559,8 +19530,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
-			(at 538.48 147.32 0)
+		(property "LCSC" "C2649389"
+			(at 543.56 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19569,7 +19540,7 @@
 			)
 		)
 		(property "Kit" ""
-			(at 538.48 147.32 0)
+			(at 543.56 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19578,22 +19549,40 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b3eba83-2f17-57e1-98ff-d3729a86c22a")
+			(uuid "2735dde0-0d2a-567e-b95a-02b41e552122")
 		)
 		(pin "2"
-			(uuid "6c44acca-6361-51ef-9870-d978aaad562c")
+			(uuid "c044c2d6-7d25-516b-a399-9541a4f20132")
+		)
+		(pin "3"
+			(uuid "7cd0bae3-eb97-50dd-9553-5def848fd36a")
+		)
+		(pin "4"
+			(uuid "28d25353-e992-5c72-aeb2-3e65ab9a9506")
+		)
+		(pin "5"
+			(uuid "1b5a908c-dfdf-5758-bc66-c4063cfe9ef8")
+		)
+		(pin "6"
+			(uuid "ba78f501-beb4-59cd-b3cb-7bda2aac0710")
+		)
+		(pin "7"
+			(uuid "65abf3bb-64ba-55a0-831e-322a7ea0d9d3")
+		)
+		(pin "8"
+			(uuid "63e21cb2-dac8-53e9-acf0-6b3f7c50eea4")
 		)
 		(instances
 			(project "robobuddy-s3"
 				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
-					(reference "R21")
+					(reference "U13")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "3V3"
-		(at 538.48 144.78 90)
+	(label "XSHUT_V"
+		(at 556.26 78.74 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -19601,10 +19590,32 @@
 			)
 			(justify left)
 		)
-		(uuid "078735f7-0c0c-5627-bca1-5dfc0bb4d228")
+		(uuid "342e324d-dcdb-5d3c-bc01-eb2e9aba686b")
+	)
+	(label "XSHUT_L"
+		(at 556.26 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5961d48d-6fca-5d2b-8c38-168020e10569")
 	)
 	(label "XSHUT_R"
-		(at 538.48 149.86 270)
+		(at 556.26 83.82 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bfb52720-9a85-5287-9f94-7ea02beb464f")
+	)
+	(label "GND"
+		(at 543.56 91.44 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -19612,7 +19623,153 @@
 			)
 			(justify right)
 		)
-		(uuid "1eae909d-1a3c-5399-a46a-53d73d8908d8")
+		(uuid "5e087555-f8d6-5e23-b060-beea42bb2d13")
+	)
+	(no_connect
+		(at 556.26 86.36)
+		(uuid "b9f937f4-1d2b-5ce9-b90a-ac94a5810c3a")
+	)
+	(label "I2C_SCL"
+		(at 530.86 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "72126485-db81-5f16-a134-f6d76c948941")
+	)
+	(label "I2C_SDA"
+		(at 530.86 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "27448620-8a30-58ae-9d6e-14fde1047d05")
+	)
+	(label "3V3"
+		(at 543.56 73.66 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f9c121bf-0443-5a50-a6e7-26e73e25e6a8")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 574.04 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b0fc73ed-c099-58f4-a5e9-6b5dd34fe42b")
+		(property "Reference" "C26"
+			(at 576.58 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 576.58 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 574.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 574.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 574.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 574.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Kit" ""
+			(at 574.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6f40952f-aa51-5a95-b16c-61e39dc1e6cf")
+		)
+		(pin "2"
+			(uuid "200ef51f-5d13-5247-bd53-85c9f43eaaaf")
+		)
+		(instances
+			(project "robobuddy-s3"
+				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
+					(reference "C26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3V3"
+		(at 574.04 78.74 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ba53a99f-9e16-55e2-b84a-3e184a6e7a71")
+	)
+	(label "GND"
+		(at 574.04 83.82 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5499df43-8ab9-52b9-838b-5749eded4d73")
 	)
 	(symbol
 		(lib_id "Sensor_Distance:VL53L0CXV0DH1")
@@ -20040,115 +20197,6 @@
 			(justify right)
 		)
 		(uuid "7226bc41-8b92-5223-a936-1ef6f616abb7")
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 91.44 279.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b484076f-e611-5f8b-9c85-318f853580b6")
-		(property "Reference" "R22"
-			(at 93.98 278.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 93.98 280.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 91.44 279.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 279.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "XSHUT Pull-up"
-			(at 91.44 279.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 91.44 279.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Kit" ""
-			(at 91.44 279.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a82a43d3-ff3e-5905-a7d7-2aaf6f23df35")
-		)
-		(pin "2"
-			(uuid "33f72474-2624-5eee-bb67-e8c792007b23")
-		)
-		(instances
-			(project "robobuddy-s3"
-				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "3V3"
-		(at 91.44 276.86 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3b131192-a79a-5523-bda9-38e3899ca7b0")
-	)
-	(label "XSHUT_U"
-		(at 91.44 281.94 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "619698d7-2480-53b9-88ee-58bab3b9ae9b")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -22897,6 +22945,410 @@
 			(justify right)
 		)
 		(uuid "10f8c921-0b6b-5ea8-9954-c52ea8dac5a2")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 518.16 350.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f7596a53-8443-51fe-9a98-52b20c02c7eb")
+		(property "Reference" "R39"
+			(at 520.7 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470"
+			(at 520.7 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 518.16 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 518.16 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Touch L, nahe am ESP"
+			(at 518.16 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23179"
+			(at 518.16 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Kit" ""
+			(at 518.16 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "52ed050b-1a4b-5060-b3ca-ab315308bdf5")
+		)
+		(pin "2"
+			(uuid "20e702fc-b4bb-5c0e-a504-acd4068c662d")
+		)
+		(instances
+			(project "robobuddy-s3"
+				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
+					(reference "R39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "TOUCH_L"
+		(at 518.16 347.98 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "94f242e2-7533-52fa-9319-0ac1e9b1ebe4")
+	)
+	(label "TOUCH_L_PAD"
+		(at 518.16 353.06 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ca77c5f8-b4a4-51a1-8f33-460a28baa352")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 533.4 350.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "3cdfc222-a7eb-5016-911c-3e314bd68dd6")
+		(property "Reference" "TP9"
+			(at 533.4 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TOUCH L"
+			(at 533.4 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 533.4 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 533.4 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Loetpad 1 mm fuer Touch-Elektrode (duenner Draht)"
+			(at 533.4 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 533.4 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Kit" ""
+			(at 533.4 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bff604b6-fd3a-5be0-85d7-46446e01f33b")
+		)
+		(instances
+			(project "robobuddy-s3"
+				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
+					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "TOUCH_L_PAD"
+		(at 533.4 350.52 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "07e92c31-43fe-5b4b-87d6-360eb935b2ee")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 548.64 350.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "14349ccd-8d1a-5952-adb2-aeac680b071e")
+		(property "Reference" "R40"
+			(at 551.18 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470"
+			(at 551.18 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 548.64 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 548.64 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Touch R, nahe am ESP"
+			(at 548.64 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23179"
+			(at 548.64 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Kit" ""
+			(at 548.64 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d15dd9c8-1b8a-51f9-b3a4-ba1fab96a481")
+		)
+		(pin "2"
+			(uuid "580d158a-ba36-5a97-b608-750ef0b6fc81")
+		)
+		(instances
+			(project "robobuddy-s3"
+				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
+					(reference "R40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "TOUCH_R"
+		(at 548.64 347.98 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0ba68031-95f3-5ac7-8842-e526d55c1626")
+	)
+	(label "TOUCH_R_PAD"
+		(at 548.64 353.06 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e38a5516-7735-5968-8375-f632b5a28cea")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 563.88 350.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "5ff88459-05f8-5a1f-87b0-010536a55b20")
+		(property "Reference" "TP10"
+			(at 563.88 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TOUCH R"
+			(at 563.88 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 563.88 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 563.88 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Loetpad 1 mm fuer Touch-Elektrode (duenner Draht)"
+			(at 563.88 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 563.88 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Kit" ""
+			(at 563.88 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38afcb11-2b97-5265-ae7c-35a97418a57f")
+		)
+		(instances
+			(project "robobuddy-s3"
+				(path "/0a3e20ef-c70e-5e34-b0a3-763036c40f04"
+					(reference "TP10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "TOUCH_R_PAD"
+		(at 563.88 350.52 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "86eccde8-8488-5f5f-b034-239550883ae9")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")

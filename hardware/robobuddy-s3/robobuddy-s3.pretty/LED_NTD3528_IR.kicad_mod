@@ -1,0 +1,155 @@
+(footprint "LED_NTD3528_IR"
+	(version 20240108)
+	(generator "gen_fp.py")
+	(generator_version "1")
+	(layer "F.Cu")
+	(descr "NationStar NTD3528I7 IR-LED 940 nm 3,5x2,8 mm, C7464751. Pad 1 = Kathode (Device:LED)")
+	(tags "LED IR 3528 940nm")
+	(property "Reference" "REF**"
+		(at 0 -2.75 0)
+		(layer "F.SilkS")
+		(uuid "df1fbcab-fd4c-5b43-8ab2-29d7c492cc60")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_NTD3528_IR"
+		(at 0 2.75 0)
+		(layer "F.Fab")
+		(uuid "785d3895-5e8a-51d3-b71f-1ebb82136ab1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.75 -1.4)
+		(end 1.75 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "72a453c3-79eb-5a0a-b021-daf7ba3c45ec")
+	)
+	(fp_line
+		(start 1.75 -1.4)
+		(end 1.75 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fa635b2a-296e-52f5-8fd5-b0dc24397fec")
+	)
+	(fp_line
+		(start 1.75 1.4)
+		(end -1.75 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "31c27ce0-d081-55cc-acf9-96a384ad6ff0")
+	)
+	(fp_line
+		(start -1.75 1.4)
+		(end -1.75 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5cacdb71-5d67-533c-99ee-9944931b08bf")
+	)
+	(fp_line
+		(start -2.2 -1.75)
+		(end 2.2 -1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b95feec4-db7f-5dd4-b398-2c4711da38cb")
+	)
+	(fp_line
+		(start 2.2 -1.75)
+		(end 2.2 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "15107247-5235-5358-9e78-b634757491aa")
+	)
+	(fp_line
+		(start 2.2 1.75)
+		(end -2.2 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "40ed000d-d885-50f3-9dca-8589a994d24e")
+	)
+	(fp_line
+		(start -2.2 1.75)
+		(end -2.2 -1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a422f873-382c-535c-8b2e-11d66caffb95")
+	)
+	(fp_line
+		(start -1.9 -1.55)
+		(end 1.9 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0907879f-6329-5eb6-a049-745250ebd065")
+	)
+	(fp_line
+		(start -1.9 1.55)
+		(end 1.9 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1c41f0b7-6f19-5d45-a980-1f4d62a61e7e")
+	)
+	(fp_line
+		(start -2.2 -1.55)
+		(end -2.2 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "87c1b34d-0c02-5375-b8f0-a3ebc301d899")
+	)
+	(pad "1" smd roundrect
+		(at -1.2 0)
+		(size 1.2 2.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "43e4b347-df36-528f-a277-7d3329a0abbd")
+	)
+	(pad "2" smd roundrect
+		(at 0.8 0)
+		(size 2 2.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "34e9049c-1181-573b-9764-f9c7178e934a")
+	)
+)

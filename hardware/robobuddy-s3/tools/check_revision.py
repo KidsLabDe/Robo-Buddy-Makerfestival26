@@ -74,13 +74,47 @@ def check_board(pcb, board):
     return pads
 
 
+# ESP32-S3-MINI-1 Pad -> Netz (Rev 0.3). Pad 5 = IO1, 6 = IO2, 7 = IO3, 22 = IO18,
+# 26 = IO26, 27 = IO47, 29 = IO34, 33 = IO37, 37 = IO41, 38 = IO42.
+ESP_PINS = [(5, 'TOUCH_L'), (6, 'SERVO_R'), (7, 'TOUCH_R'), (15, 'I2C_SDA'), (16, 'I2C_SCL'),
+            (22, 'IR_TX_V'), (23, 'MCU_DN'), (24, 'MCU_DP'), (26, 'IR_R'), (27, 'XSHUT_U'),
+            (29, 'IR_TX_R'), (30, 'USB_N'), (31, 'SERVO_L'), (32, 'DRIVE_REQ'), (33, 'IR_TX_L'),
+            (37, 'IR_L'), (38, 'IR_V')]
+
+
+def selftest(main, tof, line):
+    """Vertauschte Sender vorne/links muessen auffallen."""
+    bad = dict(main)
+    bad['J5', '7'], bad['J6', '7'] = main['J6', '7'], main['J5', '7']
+    try:
+        check_interfaces(bad, tof, line)
+    except ValueError as e:
+        print('Selbsttest: vertauschte IR-Sender erkannt bei', e)
+        return
+    raise ValueError('Selbsttest: vertauschte IR-Sender nicht erkannt')
+
+
 def check_interfaces(main, tof, line):
     def row(board, ref, count):
         return [board[ref, str(i)] for i in range(1, count + 1)]
 
+    # Rev 0.3: 7-polige ToF-Steckverbindung mit eigenem IR-Sender je Seite.
     for ref, side in [('J5', 'V'), ('J6', 'L'), ('J7', 'R')]:
-        actual = [name.removesuffix('_' + side) for name in row(main, ref, 6)]
-        require(actual == row(tof, 'J1', 6), ref)
+        actual = [name.removesuffix('_' + side) for name in row(main, ref, 7)]
+        require(actual == row(tof, 'J1', 7) == 'XSHUT IR 3V3 GND I2C_SDA I2C_SCL IR_TX'.split(), ref)
+    # IR-Sender auf dem ToF-Platinchen: 3V3 - R2 - LED - AO3400A - GND, Gate ueber R3, Pulldown R4.
+    for ref, nets in {'R2': '3V3 IR_LED_A', 'D1': 'IR_LED_K IR_LED_A', 'Q1': 'IR_TX_G GND IR_LED_K',
+                      'R3': 'IR_TX IR_TX_G', 'R4': 'IR_TX_G GND'}.items():
+        require(row(tof, ref, len(nets.split())) == nets.split(), ('ToF', ref))
+    # XSHUT der Steck-ToF ueber PCA9536 (0x41 fest), Reihenfolge P0 vorne, P1 links, P2 rechts.
+    require(row(main, 'U13', 8) == ['XSHUT_V', 'XSHUT_L', 'XSHUT_R', 'GND', 'unconnected-(U13-IO3-Pad5)',
+                                    'I2C_SCL', 'I2C_SDA', '3V3'], 'U13')
+    require(main['U8', '5'] == 'XSHUT_U', 'XSHUT unten')
+    # Touch: ESP -> 470 Ohm -> Loetpad.
+    for ref, tp, side in (('R39', 'TP9', 'L'), ('R40', 'TP10', 'R')):
+        require(row(main, ref, 2) == [f'TOUCH_{side}', f'TOUCH_{side}_PAD'], ref)
+        require(main[tp, '1'] == f'TOUCH_{side}_PAD', tp)
+    require(row(main, 'R14', 2) == ['SERVO_R', 'SERVO_R_S'], 'R14')
     require(row(main, 'J9', 6) == [n.replace('IR_K', 'LINE_IR_K') for n in row(line, 'J1', 6)], 'J9')
     for ref, nets in {
         'J1': 'J_BATP BATN', 'J2': 'SERVO_L_S V5_SERVO GND', 'J3': 'SERVO_R_S V5_SERVO GND',
@@ -96,10 +130,7 @@ def check_interfaces(main, tof, line):
     }.items():
         require(row(main, ref, len(nets.split())) == nets.split(), ref)
     require(main['U12', '5'] == '3V3', 'LDO output')
-    for pin, net in [(5, 'XSHUT_R'), (6, 'SERVO_R'), (7, 'IR_R'), (15, 'I2C_SDA'),
-                     (16, 'I2C_SCL'), (22, 'XSHUT_V'), (23, 'MCU_DN'), (24, 'MCU_DP'),
-                     (27, 'XSHUT_U'), (30, 'USB_N'), (31, 'SERVO_L'), (32, 'DRIVE_REQ'),
-                     (33, 'XSHUT_L'), (37, 'IR_L'), (38, 'IR_V')]:
+    for pin, net in ESP_PINS:
         require(main['U4', str(pin)] == net, ('U4', pin))
     for ref in ('U3', 'U7'):
         require(main[ref, '3'] == main[ref, '6'] == 'VSYS_IN', ref)
@@ -161,6 +192,7 @@ def main():
             boards.append(check_board(pcb, board))
             check_export(name, pcb, board, orig)
         check_interfaces(*boards)
+        selftest(*boards)
         check_order(orig)
     print('All checks passed. Check component orientation and actual hardware separately.')
 

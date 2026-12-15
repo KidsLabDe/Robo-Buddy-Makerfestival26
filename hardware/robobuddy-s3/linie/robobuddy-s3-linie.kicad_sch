@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "MF26 RoboBuddy S3 - Liniensensor")
-		(rev "0.1")
+		(rev "0.3")
 		(company "KidsLab")
 		(comment 1 "Erzeugt von tools/gen_sch.py - Netze nur dort aendern")
 	)
@@ -1422,19 +1422,21 @@
 		(dnp no)
 		(uuid "b66564d6-e53d-5e11-9ed4-207c80882dd2")
 		(property "Reference" "U1"
-			(at 30.48 38.1 0)
+			(at 35.56 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "ITR8307"
-			(at 30.48 53.34 0)
+			(at 35.56 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "OptoDevice:Everlight_ITR8307"
@@ -1884,19 +1886,21 @@
 		(dnp no)
 		(uuid "d45aa569-e243-5679-8437-a32fc58b2091")
 		(property "Reference" "U2"
-			(at 76.2 38.1 0)
+			(at 81.28 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "ITR8307"
-			(at 76.2 53.34 0)
+			(at 81.28 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "OptoDevice:Everlight_ITR8307"
@@ -2346,19 +2350,21 @@
 		(dnp no)
 		(uuid "e81ccdc5-ebf9-5451-b61f-6369cd0a611d")
 		(property "Reference" "U3"
-			(at 121.92 38.1 0)
+			(at 127 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "ITR8307"
-			(at 121.92 53.34 0)
+			(at 127 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "OptoDevice:Everlight_ITR8307"

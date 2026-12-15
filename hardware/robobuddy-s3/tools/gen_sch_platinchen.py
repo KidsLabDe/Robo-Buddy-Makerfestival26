@@ -46,8 +46,23 @@ def tof():
            desc='IR-Empfaenger 38 kHz, Ausgang aktiv low mit internem Pull-up. Ladestation/Fernbedienung')
     g.Rv('R1', '100', '3V3', 'VCC_IR', g.p(8, 28), 'RC-Filter IR-Empfaenger (Datenblatt 47-220 Ohm)')
     g.Cv('C3', '4.7u', 'VCC_IR', 'GND', g.p(12, 34), 'RC-Filter IR-Empfaenger (Datenblatt >= 2,2 uF)')
-    g.part('J1', 'Connector:Conn_01x06_Pin', 'HAUPTPLATINE', 'Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Horizontal', 'C22438192',
-           {'1': 'IR', '2': '3V3', '3': 'GND', '4': 'I2C_SDA', '5': 'I2C_SCL', '6': 'XSHUT'}, g.p(40, 14), ty=10.16,
+    # IR-Sender (Rev 0.3): 3V3 -> 100 Ohm -> LED -> AO3400A -> GND, rund 20 mA
+    # (3,3 V - Vf 1,2..1,4 V) / 100 Ohm = 19..21 mA, Datenblatt erlaubt 100 mA dauernd:
+    # auch Dauer-HIGH am Gate ist zulaessig. 100 k am Gate: LED aus, solange der
+    # ESP-Pin hochohmig ist oder das Modul ohne Hauptplatine steckt.
+    g.part('D1', 'Device:LED', 'NTD3528I7', 'robobuddy-s3:LED_NTD3528_IR', 'C7464751',
+           {'1': 'IR_LED_K', '2': 'IR_LED_A'}, g.p(56, 10), rot=90, ty=5.08,
+           desc='IR-LED 940 nm, 30 Grad, nach aussen. Pad 1 = Kathode')
+    g.Rv('R2', '100', '3V3', 'IR_LED_A', g.p(56, 2), 'LED-Strom ca. 20 mA')
+    g.part('Q1', 'Transistor_FET:AO3400A', 'AO3400A', 'Package_TO_SOT_SMD:SOT-23', 'C20917',
+           {'1': 'IR_TX_G', '2': 'GND', '3': 'IR_LED_K'}, g.p(56, 20), desc='Rds(on) 48 mOhm bei 2,5 V')
+    g.Rv('R3', '100', 'IR_TX', 'IR_TX_G', g.p(46, 22), 'Gate-Serienwiderstand')
+    g.Rv('R4', '100k', 'IR_TX_G', 'GND', g.p(50, 28), 'Gate-Pulldown: LED aus beim Start')
+    g.Cv('C4', '4.7u', '3V3', 'GND', g.p(66, 6), 'Puffer fuer die Sendepulse')
+    # Rev 0.3: Pin 1 (XSHUT vom Expander) kam auf der Pin-1-Seite dazu, Pins 2-7
+    # liegen da, wo vorher 1-6 lagen. Der alte XSHUT-Pin (jetzt 7) ist IR_TX.
+    g.part('J1', 'Connector:Conn_01x07_Pin', 'HAUPTPLATINE', 'Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Horizontal', 'C22438193',
+           {'1': 'XSHUT', '2': 'IR', '3': '3V3', '4': 'GND', '5': 'I2C_SDA', '6': 'I2C_SCL', '7': 'IR_TX'}, g.p(40, 14), ty=11.43,
            desc='Stiftleiste 1,27 mm gewinkelt, THT, in Buchse J5/J6/J7 der Hauptplatine')
 
 
@@ -77,6 +92,6 @@ def linie():
 
 if __name__ == '__main__':
     board('tof', 'MF26 RoboBuddy S3 - ToF-Platinchen', 'A5', ['3V3', 'GND', 'VCC_IR'], (4, 30),
-          [(g.p(2, 5), 'VL53L0X + IR-Empfaenger, 3x: vorne, links, rechts')], tof)
+          [(g.p(2, 5), 'VL53L0X + IR-Empfaenger + IR-Sender, 3x: vorne, links, rechts')], tof)
     board('linie', 'MF26 RoboBuddy S3 - Liniensensor', 'A4', [], (16, 34),
           [(g.p(20, 32), '3x ITR8307, Bauteile zeigen zum Boden')], linie)

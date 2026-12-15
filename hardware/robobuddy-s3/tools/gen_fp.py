@@ -127,6 +127,19 @@ def tlv757_dyd():
                (-1.68, -1.55, -1.3, -1.55)])
 
 
+def ir_led():
+    """NationStar NTD3528I7, 940 nm, 3.5 x 2.8 mm, 30 deg (C7464751).
+    Datasheet p. 5, recommended pads: (2) cathode 1.2 x 2.2, gap 0.4,
+    (1) anode 2.0 x 2.2, 3.6 overall, notch at the cathode. Pads are named
+    after Device:LED (1 K, 2 A): pad 1 is the small cathode pad."""
+    n = 'LED_NTD3528_IR'
+    ps = [pad('1', -1.2, 0, 1.2, 2.2, name=n),   # cathode, physical (2)
+          pad('2', 0.8, 0, 2.0, 2.2, name=n)]    # anode, physical (1)
+    s = [(-1.9, -1.55, 1.9, -1.55), (-1.9, 1.55, 1.9, 1.55), (-2.2, -1.55, -2.2, 1.55)]  # K mark left
+    footprint(n, 'NationStar NTD3528I7 IR-LED 940 nm 3,5x2,8 mm, C7464751. Pad 1 = Kathode (Device:LED)',
+              'LED IR 3528 940nm', (3.5, 2.8), (4.4, 3.5), ps, s)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     tlv757_dyd()
@@ -134,6 +147,7 @@ def main():
     switch()
     buzzer()
     led()
+    ir_led()
     shutil.copy(os.path.join(PB, 'powerboard.pretty', 'R_1206_3216Metric_Kelvin.kicad_mod'), OUT)
     print('\n'.join(sorted(os.listdir(OUT))))
 

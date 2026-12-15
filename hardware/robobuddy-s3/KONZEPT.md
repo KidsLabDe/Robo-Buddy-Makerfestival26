@@ -2,9 +2,9 @@
 
 Neue Variante neben dem Powerboard für die Kinder (`../powerboard/`). 10–15 Stück, von Gregor gebaut, fertig bestückt. Die Teilnehmer steuern und programmieren nur noch.
 
-**Stand 15.12.2026 · Rev. 0.2 Astra · Musterentwurf.** [Prüfung und Kosten](Pruefbericht-S3-Rev02.md) · [Schaltplan](robobuddy-s3.pdf) · [Material für 15 Sets](Bedarf-15-Sets.csv). Die Platine ist elektrisch noch nicht am Muster getestet. Die bisherigen 3D-Bilder, Gehäuse und das C6-Programm passen nicht zu dieser Revision.
+**Stand 15.12.2026 · Rev. 0.3 · Musterentwurf mit IR-Sendern und Touch-Lötpads.** [Prüfung Rev. 0.3](Pruefbericht-S3-Rev03.md) · [Prüfung und Kosten Rev. 0.2](Pruefbericht-S3-Rev02.md) · [Schaltplan](robobuddy-s3.pdf) · [Material für 15 Sets](Bedarf-15-Sets.csv). Die Platine ist elektrisch noch nicht am Muster getestet. Die bisherigen 3D-Bilder, Gehäuse und das C6-Programm passen nicht zu dieser Revision. Für Rev. 0.3 gibt es noch keine S3-Firmware.
 
-**Nächster Entwurf · Rev. 0.3 geplant.** [Umsetzungsauftrag für Claude Code](CLAUDE-HANDOFF-S3-Rev03.md). Die aktuellen KiCad- und Fertigungsdateien bleiben Rev. 0.2.
+Grundlage war der [Umsetzungsauftrag](CLAUDE-HANDOFF-S3-Rev03.md). Abweichungen davon stehen im Prüfbericht und unten in der GPIO-Tabelle.
 
 ## Ziele
 
@@ -63,43 +63,47 @@ Die Maße und Vorschläge hier dokumentieren die ursprüngliche Planung. Für Re
 - **ToF unten:** Auf der Unterseite der Hauptplatine, schaut durch ein Loch in der Bodenplatte.
 - **Bodenfreiheit** (aus CAD): Rad Ø 41 mit O-Ring, Achse des Servos ca. 6–7 mm über der Unterkante des Unterteils, also vorne **ca. 13–14 mm** Luft unter dem Unterteil. Hinten hält das Schleifrad (DragH) die Unterkante 12 mm über dem Boden. Die Unterseite der Hauptplatine liegt damit ca. **27 mm** über dem Boden.
 - **Liniensensor:** Der ITR8307 sieht nur wenige mm weit. Eigenes Platinchen unter dem Unterteil vorne, Sensoren ca. 3 mm über dem Boden (hängt also ~10 mm unter dem Unterteil). Kabel durch das vorhandene Kabelloch (Ø 7 bei x 6,5 / y 30). **Der JST-SH-Stecker ist ca. 7 × 2,9 mm (Diagonale 7,6): Loch auf ca. 9 mm vergrößern.** Kabel 1:1 (Pin 1 auf Pin 1), also gleichseitig konfektioniert, nicht gekreuzt.
-- **Steckverbinder Platinchen:** ToF-Platinchen mit Stiftleiste 1×6 1,27 mm gewinkelt (C22438192), Hauptplatine mit Buchse 1×6 1,27 mm senkrecht (C22438072). Beide THT. Pinfolge: 1 IR, 2 3V3, 3 GND, 4 SDA, 5 SCL, 6 XSHUT. Pin 1 kam mit dem IR-Empfänger dazu, Pins 2–6 liegen genau da, wo vorher 1–5 lagen.
+- **Steckverbinder Platinchen (Rev. 0.3):** ToF-Platinchen mit Stiftleiste 1×7 1,27 mm gewinkelt (C22438193), Hauptplatine mit Buchse 1×7 1,27 mm senkrecht (C22438073). Beide THT. Pinfolge: **1 XSHUT, 2 IR (Empfänger), 3 3V3, 4 GND, 5 SDA, 6 SCL, 7 IR_TX (Sender)**. Die Kontakte IR bis SCL liegen an derselben Stelle wie in Rev. 0.2. Der neue Kontakt kam am anderen Ende dazu. Die alte XSHUT-Leitung vom ESP führt jetzt zum Sender (Pin 7), XSHUT kommt vom Portexpander an Pin 1. Alte sechspolige Module nicht stecken: um einen Kontakt versetzt läge 3V3 auf deren Masse.
 - **IR-Empfänger** (14.12.2026): je ein IRM-H638T auf allen drei ToF-Platinchen, über dem ToF-Sensor, schaut wie dieser senkrecht aus dem Platinchen (vorne, schräg links und rechts). Kuppel Ø 3 mm, steht 4 mm vor der Platine. Das Oberteil braucht dafür je ein **zweites Loch (ca. Ø 4) über dem ToF-Loch** oder ein gemeinsames Fenster. Gedacht für eine Ladestation mit zwei IR-LEDs, die links und rechts verschiedene Codes senden (wie bei Saugrobotern), und für TV-Fernbedienungen (NEC, RC5). Der ToF-Sensor sendet selbst 940 nm, aber nicht mit 38 kHz moduliert; ob der Empfänger das ignoriert, am Muster prüfen.
 
-## Geplante Erweiterungen für Rev. 0.3
+## Rev. 0.3: IR-Sender und Touch
 
-**Drei einzeln ansteuerbare IR-Sender.** Jede der drei identischen ToF-Platinen bekommt neben dem vorhandenen IRM-H638T eine 940-nm-LED mit eigenem Treiber. Der ESP sendet kurze modulierte 38-kHz-Pakete nach vorne, links oder rechts. Damit können sich Roboter mit einer Kennung melden, aufeinander reagieren oder als Fernbedienung dienen. Der Empfängerkanal gibt einen groben Richtungshinweis. Reflexionen und die bisher schräg nach hinten gerichteten Seitenmodule begrenzen die Genauigkeit. Die LEDs der Linienplatine und die ToF-Laser behalten ihre Messaufgaben.
+**Drei einzeln ansteuerbare IR-Sender.** Jede der drei identischen ToF-Platinen hat neben dem IRM-H638T eine 940-nm-LED NTD3528I7 (C7464751, 30°) mit eigenem Treiber: 3V3 → R2 100 Ω → LED → AO3400A (C20917) → GND. Das Gate hängt über R3 100 Ω an Pin 7, R4 100 kΩ hält es beim Start unten. C4 4,7 µF puffert lokal. Der Empfängerzweig hinter R1/C3 bleibt getrennt. Strom: (3,3 V − 1,2…1,5 V) / 100 Ω ≈ 18–21 mA, weit unter den 100 mA Dauerstrom der LED. Ein versehentliches Dauer-HIGH ist damit zulässig: 3 Sender kosten zusammen höchstens rund 65 mA aus 3V3, R2 setzt je ca. 40 mW um (0603, 100 mW). Der ESP moduliert 38 kHz per RMT. Der Empfängerkanal gibt nur einen groben Richtungshinweis.
 
-**Zwei kapazitive Berührungsflächen.** Links und rechts auf der Oberseite der Hauptplatine je eine isolierte Kupferfläche für die Touch-Eingänge des S3 vorsehen. Einzelne Berührung, beide zusammen, langes Halten und die Reihenfolge links/rechts lassen sich in der Software unterscheiden. Beispiele sind ein Blick zur berührten Seite oder eine Schlafanimation. Die Erkennung durch Kunststoff muss am Muster geprüft werden. Keine Fahrbewegung allein durch Berührung auslösen.
+**ToF-Platinchen 13 × 12,5 mm** (vorher 10 × 12,5). LED am linken Rand neben dem ToF-Sensor (von vorne gesehen), Treiber auf der Rückseite. Das **Oberteil braucht pro Modul ein drittes Loch** für die LED (Lage siehe `tof/robobuddy-s3-tof.kicad_pcb`, D1), am besten mit einem Steg zwischen LED und Empfänger gegen Eigenblendung.
 
-**Auswirkung auf die Platine.** Der Vorschlag erweitert die drei ToF-Stecker auf sieben Kontakte und verlegt die vier XSHUT-Leitungen auf einen I²C-Portexpander. Die folgende Tabelle dokumentiert weiter Rev. 0.2. Die vorgeschlagenen Änderungen, Tests und Kostenpositionen stehen im [Umsetzungsauftrag](CLAUDE-HANDOFF-S3-Rev03.md).
+**Touch als Lötpads.** Statt fester Kupferflächen gibt es zwei Lötpads TP9 (links) und TP10 (rechts), Ø 1 mm, hinten rechts an der Schräge. Daran werden später Drähte zu eigenen Elektroden gelötet, z. B. Kupferfolie innen im Oberteil. R39/R40 (470 Ω) sitzen nahe am ESP. Die Pads liegen knapp neben der Antenne: die Drähte vom Antennenbereich weg führen und kurz halten. Keine Fahrbewegung allein durch Berührung auslösen.
 
-## GPIO-Belegung der Rev. 0.2
+**XSHUT über I²C.** U13 ist ein **PCA9536DGKR** (C2649389, VSSOP-8, Adresse **0x41 fest**) statt des vorgeschlagenen TCA9534A. Er braucht nur 8 statt 16 Pins und passt so an den linken Rand. Für die drei Steckmodule genügen vier Ausgänge. P0 vorne, P1 links, P2 rechts, P3 frei. Der ToF unten behält seine direkte Leitung von GPIO47 (kurzer Weg zu U8). Beim Einschalten sind die PCA9536-Pins Eingänge mit internem 100-kΩ-Pull-up, die drei Steck-ToF sind also zunächst an. Externe Pulldowns würden dagegen arbeiten und sind deshalb weggelassen. Die Firmware schreibt zuerst Ausgang = 0, dann Richtung = Ausgang (Register 1 = 0x00, Register 3 = 0xF8), setzt GPIO47 LOW und gibt die Sensoren danach einzeln zum Umadressieren frei. R19–R22 entfallen.
 
-Nach dem Layout gewählt (13.12.2026): Jede Pad-Reihe des ESP bedient die Teile auf ihrer Seite.
+## GPIO-Belegung der Rev. 0.3
+
+Nach dem Layout gewählt (13.12.2026, angepasst 15.12.2026): Jede Pad-Reihe des ESP bedient die Teile auf ihrer Seite. Nur ESP32-S3-MINI-1-**N8** (ohne PSRAM), sonst ist GPIO26 belegt.
 
 | GPIO | Funktion |
 |---|---|
 | 0 | BOOT-Taster (Strapping) |
-| 1 | XSHUT ToF rechts |
-| 3 | IR-Empfänger rechts (Strapping für JTAG, Boot mit und ohne Empfänger testen) |
+| 1, 3 | Touch links, rechts (Touch-Kanal 1 und 3, über R39/R40 an TP9/TP10). GPIO3 ist Strapping nur bei gebrannter JTAG-eFuse |
 | 2, 35 | Servo rechts, links |
 | 4 | Summer (PWM über Q9) |
 | 5, 6 | Mikrofon PDM CLK, DATA |
 | 7 | IR-LEDs der Liniensensoren an |
 | 8, 9, 10 | Liniensensor 1–3 (ADC1) |
-| 11, 12 | I²C SDA, SCL (INA226, IMU, 4× ToF) |
+| 11, 12 | I²C SDA, SCL (INA226 0x45, IMU 0x6A, PCA9536 0x41, 4× ToF) |
 | 13, 14, 15, 16, 17 | Display SCK, MOSI, DC, CS, RST |
-| 18, 37, 47 | XSHUT ToF vorne, links, unten |
+| 18, 37, 34 | IR-Sender vorne, links, rechts (HIGH = LED an) |
+| 47 | XSHUT ToF unten |
 | 19, 20 | USB D−, D+ |
 | 21 | IMU INT1 |
-| 33 | Interrupt ToF unten (die Platinchen führen den ToF-Interrupt nicht heraus: 6 Pins IR 3V3 GND SDA SCL XSHUT) |
+| 33 | Interrupt ToF unten |
 | 36 | DRIVE_REQ über R33, bei USB gesperrt |
 | 48 | USB_N, LOW bei VBUS |
 | 38, 39, 40 | Status-LED rot, grün, blau (aktiv low) |
-| 41, 42 | IR-Empfänger links, vorne (aktiv low, Pull-up im Empfänger) |
+| 42, 41, 26 | IR-Empfänger vorne, links, rechts (aktiv low, Pull-up im Empfänger; ohne Modul internen Pull-up einschalten) |
 | 43, 44 | UART an Testpunkten |
-| frei | 26, 34. 45, 46 (Strapping) nicht belegen: 45 high beim Start schaltet den Flash auf 1,8 V |
+| frei | 45, 46 (Strapping) nicht belegen: 45 high beim Start schaltet den Flash auf 1,8 V |
+
+**Änderungen gegenüber dem Vorschlag im Auftrag:** Servo rechts bleibt auf GPIO2 und Touch rechts geht auf GPIO3, weil die Servoleitung von Rev. 0.2 sonst neu durch das dichte Feld am ESP gemusst hätte. Der rechte IR-Empfänger zieht dafür von GPIO3 auf GPIO26, R37 entfällt. XSHUT unten bleibt an GPIO47 (siehe oben).
 
 ## Idee: Roboter unterhalten sich per Piepsen
 
@@ -117,7 +121,8 @@ Die Roboter schicken sich kurze Nachrichten als Töne. Dafür muss an der Hardwa
 Die KiCad-Datei ist der verbindliche Layoutstand. Das ursprüngliche Platzierungsskript für die Hauptplatine enthält keine manuelle Leitungsführung der Rev. 0.2. Änderungen in KiCad auf der gerouteten Datei vornehmen. Bei einem Schaltplan-Update die projektspezifischen Anpassungen an U4, J8 und H1 erhalten.
 
 - Hauptplatine mit vier Lagen. Oben und unten liegen Massefüllungen, In1 ist die Masseebene und In2 führt Signale und Versorgung. Unter der Antenne gilt auf allen vier Lagen ein Kupferverbot. [Layout von oben, In2 und von unten](layout.png).
-- Die ToF-Platine mit IR misst 10 × 12,5 mm, die Linienplatine 26 × 14 mm. Beide sind zweilagig. Die Buchsen J5–J7 haben sechs Kontakte.
+- Die ToF-Platine mit IR-Empfänger und -Sender misst 13 × 12,5 mm, die Linienplatine 26 × 14 mm. Beide sind zweilagig. Die Buchsen J5–J7 haben sieben Kontakte.
+- Rev. 0.3 wurde auf der gerouteten Datei geändert (Skripte und `tools/maze.py`). `tools/gen_pcb.py` bleibt gesperrt. Die ToF-Platine entsteht weiter ganz aus `tools/gen_pcb_platinchen.py`.
 - Für den Schaltplan zuerst das Bauteil in den Generatoren ändern. Den Fertigungsstand nach freigegebenen Layoutänderungen mit `python3 tools/export_jlc.py` exportieren. Anschließend `python3 tools/check_revision.py` mit KiCad 10 ausführen.
 
 ## Offen
@@ -140,3 +145,5 @@ Die KiCad-Datei ist der verbindliche Layoutstand. Das ursprüngliche Platzierung
 16. **Akkustecker J1** zeigt nach −y (zur rechten Seite des Roboters, von vorne). Kabel-Länge am Muster prüfen.
 17. **4 Lagen** statt 2 für die Hauptplatine (siehe Layout). Falls es doch 2 Lagen sein sollen: Display-Bus und I²C neu sortieren oder den ToF unten nach vorne verlegen.
 18. **IR-Empfänger:** JLC-Drehung des IRM-H638T im Viewer prüfen (Kuppel zur Oberkante des Platinchens). Oberteil: Löcher für die Kuppeln. 3D-Bilder (`render_*.png`) zeigen noch den Stand ohne IR.
+19. **Rev. 0.3, JLC-Viewer:** Drehlage und Polarität der IR-LED D1 (Kathode = kleines Pad 1, Datenblatt-Anode ist das große Pad), AO3400A Q1 und PCA9536 U13 prüfen. Für U13 fehlt die Pin-1-Markierung im Druck (lag zu nah am Rand), Pin 1 ist die Ecke am Platinenrand, die nach hinten zeigt.
+20. **Rev. 0.3, Muster:** Reichweite und Eigenblendung der IR-Sender, Touch durch das Oberteil mit nachträglich angelöteten Elektroden, Einfluss der Touch-Drähte auf die Antenne. S3-Firmware fehlt noch.

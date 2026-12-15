@@ -11,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(PROJ, '..', 'powerboard', 'tools'))
+sys.path.append(os.path.join(PROJ, '..', 'powerboard', 'tools'))   # only for sexp.py; local modules first
 
 import gen_lib as pb  # noqa: E402
 from sexp import Sym, dump, find, find1, parse  # noqa: E402

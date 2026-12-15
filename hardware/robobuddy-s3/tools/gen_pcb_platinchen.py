@@ -42,15 +42,25 @@ BOARDS = {
     # receiver U2 came on top (2.5 mm more height, everything else moved down by
     # 2.5) and the header got pin 1 (IR) on the low-X side: pins 2-6 sit where
     # pins 1-5 were. The passives went to the back, the receiver needs the room.
-    'tof': dict(size=(10.0, 12.5), parts={
-        'U1': (6.25, 7.5, 0, False),
-        'U2': (5.0, 2.8, 0, False),
-        'C1': (2.6, 4.8, 0, True),
-        'C2': (2.6, 2.4, 0, True),
-        'R1': (7.6, 4.8, 0, True),
-        'C3': (7.6, 2.4, 0, True),
-        'J1': ('header', 11.3, False, 5.615),
-    }, holes=[], text=('ToF', 5.0, 7.4), stitch=[(0.8, 0.8), (9.2, 0.8), (0.8, 8.0), (9.2, 8.0)]),
+    # Rev 0.3: 13 x 12.5. The IR LED D1 came on the front, left of the ToF
+    # sensor, and the 7-pin header got its new pin 1 (XSHUT) on the low-X side
+    # as well: everything else moved 3 mm to +X, pins 2-7 sit where 1-6 were.
+    # Driver Q1 and R2-R4, C4 on the back, left of the old passives.
+    'tof': dict(size=(13.0, 12.5), parts={
+        'U1': (9.25, 7.5, 180, False),
+        'U2': (8.0, 2.8, 0, False),
+        'D1': (2.1, 7.8, 90, False),
+        'C1': (5.6, 4.8, 0, True),
+        'C2': (5.6, 2.4, 0, True),
+        'R1': (10.6, 4.8, 0, True),
+        'C3': (10.6, 2.4, 0, True),
+        'Q1': (1.9, 3.0, 90, True),
+        'R2': (2.0, 6.6, 0, True),
+        'C4': (2.0, 8.5, 0, True),
+        'R3': (5.8, 6.6, 0, True),
+        'R4': (5.8, 8.4, 0, True),
+        'J1': ('header', 11.3, False, 7.98),
+    }, holes=[], text=('ToF', 10.6, 8.2), stitch=[(12.2, 0.8), (8.3, 6.0), (4.0, 0.8)]),
     'linie': dict(size=(26.0, 14.0), parts={
         # sensors on the bottom, their bodies sit in the cutouts of the footprint
         'U1': (7.0, 5.0, 0, True), 'U2': (13.0, 5.0, 0, True), 'U3': (19.0, 5.0, 0, True),
@@ -178,6 +188,15 @@ def build(name, spec):
     if use_fr:
         with tempfile.TemporaryDirectory() as d:
             route.import_ses(board, route.freeroute(board, d, name, 0.25, 30))
+    if not use_fr and os.environ.get('BARE_FIRST', '1') == '1':
+        # grid router on the bare board first, GND included: with the pours
+        # already in place it cannot join pour islands that the signal
+        # tracks cut off (e.g. the GND pin of the header).
+        import maze
+        maze.PCB, maze.LAYERS = pcb, (pcbnew.F_Cu, pcbnew.B_Cu)
+        pcbnew.SaveBoard(pcb, board)
+        for _ in range(2):
+            maze.finish(board)
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
