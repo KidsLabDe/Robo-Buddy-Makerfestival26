@@ -91,7 +91,7 @@ Die zwei ERC-Warnungen betreffen U9.1 und U9.2 an Masse. Die zehn DRC-Warnungen 
 
 ## 6 · Kosten für 15 Sets
 
-[Bedarf für alle 51 Artikel](Bedarf-15-Sets.csv) · 1.845 Bestückungen ohne Reserve. Leere Preisfelder bedeuten unbekannt. Die Datei ist eine Einkaufshilfe und keine Ersatz-BOM für JLC.
+Historischer Bedarf für alle 51 Artikel in `Bedarf-15-Sets.csv` aus Commit `5e87163` · 1.845 Bestückungen ohne Reserve. Leere Preisfelder bedeuten unbekannt. Die Datei ist eine Einkaufshilfe und keine Ersatz-BOM für JLC.
 
 **Budgetansatz rund 800–950 USD für die 75 bestückten Platinen, etwa 53–63 USD je Set.** Das ist eine Modellrechnung ohne verbindliches Angebot. Ohne Versand, Einfuhrabgaben, Steuer, Musterlauf, Display, Servos, Akku, Kabel und Gehäuse. Die Annahmen sind für drei getrennte, beidseitige Standard-PCBA-Aufträge gerechnet.
 

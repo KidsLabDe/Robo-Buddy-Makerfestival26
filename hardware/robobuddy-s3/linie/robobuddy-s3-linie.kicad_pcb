@@ -87,7 +87,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal"
+	(footprint "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "1da76b36-4b23-43fc-b750-ffdeb49531f8")
 		(at 13 10.425)
@@ -128,7 +128,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "JST-SH 6P, Kabel zu J9 der Hauptplatine, Pin 1 auf Pin 1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -163,6 +163,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b19557db-889b-445e-ab02-797f640b95b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/4d6b6729-7bdc-53f3-8b73-1e014ca28f93")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -531,7 +543,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "4191fd4e-4b22-466a-a17f-77cee773b510")
 		(at 2 12.2)
@@ -572,7 +584,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pull-up Fototransistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -607,6 +619,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "299e9e1f-55c7-4178-b386-60f0b9108fb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/196b0562-ba22-507d-9413-9a57a1864f4d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -691,7 +715,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "4778b9a3-dd1b-4cae-b0d2-2c8c176cdcda")
 		(at 2 10.3)
@@ -732,7 +756,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ADC-Puffer"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -767,6 +791,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "15e7b489-5fee-4630-b986-be1c938b0978")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/ae9ed5a5-e46d-5342-a333-df05761490a2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -851,7 +887,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "6dec15a7-7587-42d0-b60e-c9aa6011af28")
 		(at 20.4 8.4)
@@ -892,7 +928,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "IR-LED ~18 mA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -927,6 +963,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "27fd6c9a-7812-484c-87df-414b256bb31d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/eae44b99-629a-56c3-ad9a-563c01822e93")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1011,7 +1059,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "85dfe2d3-5ce9-4398-8b66-57f7b656e13a")
 		(at 24 5)
@@ -1075,6 +1123,29 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9cd85abd-06c2-45ff-9d0c-f5e85c97f70a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6b190654-5020-4ae7-8556-766c3ceca4ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/0db36454-e37c-5e76-b644-4917eac197ea")
 		(clearance 0.5)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1120,7 +1191,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "95f4fbf4-a774-4b98-8e79-8bd65922ccf5")
 		(at 2 5)
@@ -1184,6 +1255,29 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "51c37e17-2863-4e0a-ad4b-9a0d5212d86b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a968ed63-1e99-4920-9e6b-1b0ad6e4e0c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/f175d21e-0841-515a-b597-d34879d076ae")
 		(clearance 0.5)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1229,7 +1323,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "98239fe4-0b16-414e-b9ba-9623c7a33241")
 		(at 2 8.4)
@@ -1270,7 +1364,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "IR-LED ~18 mA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1305,6 +1399,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "97678323-fd0e-4fa6-90e0-97a965ed4a77")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/ab0b93e0-5558-5231-a07f-f9e1d22f5b96")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1389,7 +1495,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "ab451f6b-ad88-46a4-baaa-edf749473344")
 		(at 5.6 12.2)
@@ -1430,7 +1536,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ADC-Puffer"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1465,6 +1571,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1af58a16-56f1-4b61-8851-96dfd8222c53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/dfaf8fb6-d7f7-5b57-a5f0-4c87d1cfad8b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1549,7 +1667,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "aea5f2f2-6505-49aa-9670-6619511d0269")
 		(at 20.4 10.3)
@@ -1590,7 +1708,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ADC-Puffer"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1625,6 +1743,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cc9f740d-8db0-4ae2-8184-ce591c8bab83")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/87eead9d-163e-509e-aa7d-54af45076188")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1709,7 +1839,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c7128e88-1c35-41bd-8733-1fcbb7bc9fb4")
 		(at 5.6 10.3)
@@ -1750,7 +1880,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "IR-LED ~18 mA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1785,6 +1915,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "15aee5b7-4f83-433a-9788-ab0da298eeeb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/9ae55107-6865-5fd5-879f-9bd675bb6399")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1869,7 +2011,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "ced8279d-a6d4-4cce-b18b-78728c3acbbe")
 		(at 24 8.4)
@@ -1910,7 +2052,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pull-up Fototransistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1945,6 +2087,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a3da6784-e74d-4107-97b8-66488b4ec6b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/87c7e206-2336-5fb1-944e-6f39eaba1180")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2029,7 +2183,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "e1468756-fc0c-4885-92eb-b0f7a16ef73a")
 		(at 5.6 8.4)
@@ -2070,7 +2224,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pull-up Fototransistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2105,6 +2259,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c3fdfcda-7a9d-48a6-aaa2-b639036a3f16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/7de929c8-1a64-501b-a359-ac8b037691e9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2189,7 +2355,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "fcea27b6-505a-47c8-a9fc-6e4cca0b82da")
 		(at 24 10.3)
@@ -2265,6 +2431,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cf8509ab-8aee-4c16-a0a5-1e906ca2f9aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/72d4690f-0942-53a2-a5a0-6af407a418a0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2349,7 +2527,7 @@
 			)
 		)
 	)
-	(footprint "Everlight_ITR8307"
+	(footprint "OptoDevice:Everlight_ITR8307"
 		(layer "B.Cu")
 		(uuid "77e7c9a2-1bfe-442d-95a5-193536410925")
 		(at 7 5)
@@ -2395,7 +2573,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ITR8307/S17/TR8, Reflexlichtschranke. 1 K, 2 A, 3 C, 4 E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -2422,6 +2600,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a7b7a462-5407-443b-ad5e-5de0af33c910")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/b66564d6-e53d-5e11-9ed4-207c80882dd2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2794,7 +2984,7 @@
 			)
 		)
 	)
-	(footprint "Everlight_ITR8307"
+	(footprint "OptoDevice:Everlight_ITR8307"
 		(layer "B.Cu")
 		(uuid "7aca663f-bed0-4da4-b920-c72c5d83886b")
 		(at 13 5)
@@ -2840,7 +3030,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ITR8307/S17/TR8, Reflexlichtschranke. 1 K, 2 A, 3 C, 4 E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -2867,6 +3057,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ef36cb57-6178-49f9-81d3-0aedc57f367d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/d45aa569-e243-5679-8437-a32fc58b2091")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3239,7 +3441,7 @@
 			)
 		)
 	)
-	(footprint "Everlight_ITR8307"
+	(footprint "OptoDevice:Everlight_ITR8307"
 		(layer "B.Cu")
 		(uuid "bb7e4595-3be6-4d79-a4b3-1fd1c9c821cc")
 		(at 19 5)
@@ -3285,7 +3487,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ITR8307/S17/TR8, Reflexlichtschranke. 1 K, 2 A, 3 C, 4 E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -3312,6 +3514,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "915870e7-aee4-4437-9a5c-fa145c728f13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/6e527677-a56c-55b6-a4d5-4ebfcb0d37b3/e81ccdc5-ebf9-5451-b61f-6369cd0a611d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

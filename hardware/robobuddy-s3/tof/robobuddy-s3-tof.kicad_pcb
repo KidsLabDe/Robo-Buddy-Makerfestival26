@@ -87,7 +87,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "ST_VL53L1x"
+	(footprint "Sensor_Distance:ST_VL53L1x"
 		(layer "F.Cu")
 		(uuid "e244cbf1-f027-4359-8cd8-c72ef14c0cf5")
 		(at 6.25 7.5)
@@ -130,7 +130,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ToF bis 2 m. Pinout ST: 1 AVDDVCSEL, 2 AVSSVCSEL, 3/4/6/12 GND, 5 XSHUT, 7 GPIO1, 8 DNC, 9 SDA, 10 SCL, 11 AVDD"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -154,6 +154,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "11d0c6df-65bc-4cbe-ade8-27993468336a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/b66564d6-e53d-5e11-9ed4-207c80882dd2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -370,6 +382,7 @@
 			(size 0.5 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net "unconnected-(U1-GPIO1-Pad7)")
 			(uuid "1be4f091-4ff0-435f-92b7-b0cb1c8f0d53")
 		)
 		(pad "8" smd roundrect
@@ -377,6 +390,7 @@
 			(size 0.5 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net "unconnected-(U1-DNC-Pad8)")
 			(uuid "4e4c111c-fa1f-449c-b5b4-a6e0765dba98")
 		)
 		(pad "9" smd roundrect
@@ -424,7 +438,7 @@
 			)
 		)
 	)
-	(footprint "Everlight_IRM-H6xxT"
+	(footprint "OptoDevice:Everlight_IRM-H6xxT"
 		(layer "F.Cu")
 		(uuid "f05ad31b-ae3e-428f-9226-c96abf6b4478")
 		(at 5 2.8)
@@ -469,7 +483,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "IR-Empfaenger 38 kHz, Ausgang aktiv low mit internem Pull-up. Ladestation/Fernbedienung"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -493,6 +507,18 @@
 				)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d6be489b-ff09-4e62-a724-897501a0d46a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/d45aa569-e243-5679-8437-a32fc58b2091")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -709,7 +735,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x06_P1.27mm_Horizontal"
+	(footprint "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "6b44509a-8574-4cb8-839f-1a0ef97444cf")
 		(at 2.44 11.3 -90)
@@ -753,7 +779,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Stiftleiste 1,27 mm gewinkelt, THT, in Buchse J5/J6/J7 der Hauptplatine"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -790,6 +816,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "8004292b-6f43-4d6c-855b-b030c1762c47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/4d6b6729-7bdc-53f3-8b73-1e014ca28f93")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -1553,7 +1591,7 @@
 			)
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "6ea4fc1e-9c67-4546-9d5a-9c67f5fc592b")
 		(at 7.6 2.4)
@@ -1597,7 +1635,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RC-Filter IR-Empfaenger (Datenblatt >= 2,2 uF)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -1634,6 +1672,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "8cdd35e5-4f7b-4a78-84a7-87f436754abc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/87eead9d-163e-509e-aa7d-54af45076188")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1719,7 +1769,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "a3e303a8-2f8d-4da0-bd6b-d1e2bc05296a")
 		(at 7.6 4.8)
@@ -1763,7 +1813,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RC-Filter IR-Empfaenger (Datenblatt 47-220 Ohm)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -1800,6 +1850,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "2de0ea14-d0e8-4df1-893f-d31367fd9b3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/ab0b93e0-5558-5231-a07f-f9e1d22f5b96")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1885,7 +1947,7 @@
 			)
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "a9f44413-080e-47a1-8394-1c8f580e5f55")
 		(at 2.6 2.4)
@@ -1966,6 +2028,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "8c0daf3b-82a3-4c64-9f21-4aa7c35e5cb8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/dfaf8fb6-d7f7-5b57-a5f0-4c87d1cfad8b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2051,7 +2125,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "dd305d38-ba88-4c32-a4d2-76bea960b56e")
 		(at 2.6 4.8)
@@ -2132,6 +2206,18 @@
 				(justify mirror)
 			)
 		)
+		(property "Kit" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a3a5024a-7e53-4d38-92a5-fbf1bbb99e17")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/fb208c31-1acf-5cbc-96a1-cd1dc1c33570/ae9ed5a5-e46d-5342-a333-df05761490a2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

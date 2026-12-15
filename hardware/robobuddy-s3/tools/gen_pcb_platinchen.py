@@ -30,6 +30,7 @@ sys.path.insert(0, HERE)
 import gen_pcb as g  # noqa: E402  (patches KiCad's iterators)
 import pcbnew  # noqa: E402
 import route  # noqa: E402
+import gen_sch as schematic  # noqa: E402
 
 mm = pcbnew.FromMM
 
@@ -80,6 +81,22 @@ def header_orientation(fp, row_y, centre_x):
     sys.exit('header orientation not found')
 
 
+def link_symbol(fp, name, ref, component):
+    """Retain the library, symbol identity and fields for KiCad parity checks."""
+    fp.SetFPID(pcbnew.LIB_ID(*component['fp'].split(':', 1)))
+    path = pcbnew.KIID_PATH()
+    path.push_back(pcbnew.KIID(schematic.uid('root', name)))
+    path.push_back(pcbnew.KIID(schematic.uid('sym', ref)))
+    fp.SetPath(path)
+    for key in ('LCSC', 'Description', 'Kit'):
+        if not fp.HasField(key):
+            field = pcbnew.PCB_FIELD(fp, pcbnew.FIELD_T_USER, key)
+            field.SetVisible(False)
+            fp.Add(field)
+            field.thisown = False
+        fp.GetField(key).SetText(component['fields'].get(key, ''))
+
+
 def build(name, spec):
     sch = os.path.join(PROJ, name, f'robobuddy-s3-{name}.kicad_sch')
     pcb = os.path.join(PROJ, name, f'robobuddy-s3-{name}.kicad_pcb')
@@ -99,8 +116,6 @@ def build(name, spec):
     board = pcbnew.NewBoard(pcb)
     nets = {}
     for n in sorted(set(pads.values())):
-        if n.startswith('unconnected-'):
-            continue
         ni = pcbnew.NETINFO_ITEM(board, n)
         board.Add(ni)
         nets[n] = ni
@@ -112,11 +127,7 @@ def build(name, spec):
         fp.SetValue(c['value'])
         fp.Value().SetVisible(False)
         fp.Reference().SetVisible(False)
-        if c['fields'].get('LCSC'):
-            fld = pcbnew.PCB_FIELD(fp, pcbnew.FIELD_T_USER, 'LCSC')
-            fld.SetText(c['fields']['LCSC'])
-            fld.SetVisible(False)
-            fp.Add(fld)
+        link_symbol(fp, name, ref, c)
         for pad in fp.Pads():
             n = pads.get((ref, pad.GetNumber()))
             if n in nets:

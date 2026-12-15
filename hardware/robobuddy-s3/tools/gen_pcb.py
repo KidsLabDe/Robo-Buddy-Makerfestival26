@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Create robobuddy-s3.kicad_pcb: outline, footprints with nets, placement,
+"""Historical Rev 0.1 layout helper. Rev 0.2 is routed in KiCad.
+
+Create robobuddy-s3.kicad_pcb: outline, footprints with nets, placement,
 GND pour. No tracks yet (tools/route.py).
 
     python3 hardware/robobuddy-s3/tools/gen_pcb.py
@@ -493,6 +495,8 @@ def usb_fanout(board, j8):
 
 def main():
     comps, pads = netlist()
+    if 'Q10' in comps:
+        sys.exit('Rev 0.2 uses a routed KiCad board. This placement script only supports Rev 0.1.')
     board = pcbnew.NewBoard(PCB)
     # 4 layers: In1 is a solid GND plane (layer type power, so Freerouting
     # does not route on it but drops vias to it), In2 is a third signal layer.

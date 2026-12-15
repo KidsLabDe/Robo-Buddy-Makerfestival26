@@ -19,20 +19,22 @@ C160405;LINIE / HAUPTPLATINE;JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal;15
 C16581;TP4056;SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm;15;0;0;15;;;U1;;;https://www.lcsc.com/product-detail/C16581.html
 C165948;USB-C;USB_C_Receptacle_HRO_TYPE-C-31-M-12;15;0;0;15;;;J8;;;https://www.lcsc.com/product-detail/C165948.html
 C1779;4.7u;C_0805_2012Metric;45;90;0;135;;;C2, C3, C21;C2, C3;;https://www.lcsc.com/product-detail/C1779.html
-C17903;10;R_1206_3216Metric;15;0;0;15;;;R27;;;https://www.lcsc.com/product-detail/C17903.html
+C17958;22;R_1206_3216Metric;30;0;0;30;;;R27, R38;;;https://www.lcsc.com/product-detail/C17958.html
 C20917;AO3400A;SOT-23;15;0;0;15;;;Q9;;;https://www.lcsc.com/product-detail/C20917.html
-C21190;1k;R_0603_1608Metric;30;0;0;30;;;R3, R5;;;https://www.lcsc.com/product-detail/C21190.html
+C21190;1k;R_0603_1608Metric;45;0;0;45;;;R3, R5, R33;;;https://www.lcsc.com/product-detail/C21190.html
+C22399950;TLV75733PDYDR;TI_DYD0005A;15;0;0;15;;;U12;;;https://www.lcsc.com/product-detail/C22399950.html
 C22438072;ToF vorne / ToF links / ToF rechts;PinSocket_1x06_P1.27mm_Vertical;45;0;0;45;;;J5, J6, J7;;;https://www.lcsc.com/product-detail/C22438072.html
 C22438148;DISPLAY GC9A01;PinSocket_1x07_P2.54mm_Horizontal;15;0;0;15;;;J4;;;https://www.lcsc.com/product-detail/C22438148.html
 C22438192;HAUPTPLATINE;PinHeader_1x06_P1.27mm_Horizontal;0;45;0;45;;;;J1;;https://www.lcsc.com/product-detail/C22438192.html
 C22775;100;R_0603_1608Metric;60;45;45;150;;;R2, R25, R29, R30;R1;R1, R2, R3;https://www.lcsc.com/product-detail/C22775.html
 C2286;rot;LED_0603_1608Metric;15;0;0;15;;;D1;;;https://www.lcsc.com/product-detail/C2286.html
-C22935;1M;R_0603_1608Metric;15;0;0;15;;;R7;;;https://www.lcsc.com/product-detail/C22935.html
+C22935;1M;R_0603_1608Metric;30;0;0;30;;;R7, R35;;;https://www.lcsc.com/product-detail/C22935.html
 C22962;220;R_0603_1608Metric;45;0;0;45;;;R13, R14, R28;;;https://www.lcsc.com/product-detail/C22962.html
 C23186;5.1k;R_0603_1608Metric;45;0;0;45;;;R4, R6, R9;;;https://www.lcsc.com/product-detail/C23186.html
 C23240;750k;R_0603_1608Metric;15;0;0;15;;;R8;;;https://www.lcsc.com/product-detail/C23240.html
-C25803;100k;R_0603_1608Metric;60;0;0;60;;;R10, R11, R24, R26;;;https://www.lcsc.com/product-detail/C25803.html
-C25804;10k;R_0603_1608Metric;120;0;0;120;;;R1, R12, R16, R19, R20, R21, R22, R23;;;https://www.lcsc.com/product-detail/C25804.html
+C23345;22;R_0603_1608Metric;30;0;0;30;;;R31, R32;;;https://www.lcsc.com/product-detail/C23345.html
+C25803;100k;R_0603_1608Metric;105;0;0;105;;;R1, R10, R11, R24, R26, R34, R37;;;https://www.lcsc.com/product-detail/C25803.html
+C25804;10k;R_0603_1608Metric;120;0;0;120;;;R12, R16, R19, R20, R21, R22, R23, R36;;;https://www.lcsc.com/product-detail/C25804.html
 C25819;47k;R_0603_1608Metric;0;0;45;45;;;;;R4, R5, R6;https://www.lcsc.com/product-detail/C25819.html
 C2869734;LM66100;SOT-363_SC-70-6;30;0;0;30;;;U3, U7;;;https://www.lcsc.com/product-detail/C2869734.html
 C2927799;DW01A;SOT-23-6;15;0;0;15;;;U2;;;https://www.lcsc.com/product-detail/C2927799.html
@@ -42,11 +44,11 @@ C408332;1u;L_Sunlord_MWSA0402S;15;0;0;15;;;L1;;;https://www.lcsc.com/product-det
 C4190;2.2k;R_0603_1608Metric;30;0;0;30;;;R17, R18;;;https://www.lcsc.com/product-detail/C4190.html
 C431540;EIN/AUS;SW_SPDT_Shouhan_MSK12C02;15;0;0;15;;;SW1;;;https://www.lcsc.com/product-detail/C431540.html
 C45783;22u;C_0805_2012Metric;75;0;0;75;;;C10, C11, C12, C13, C14;;;https://www.lcsc.com/product-detail/C45783.html
-C485517;TLV75733P;SOT-23-5;15;0;0;15;;;U12;;;https://www.lcsc.com/product-detail/C485517.html
 C49851;INA226;TSSOP-10_3x3mm_P0.5mm;15;0;0;15;;;U5;;;https://www.lcsc.com/product-detail/C49851.html
+C52895;BSS138;SOT-23;15;0;0;15;;;Q10;;;https://www.lcsc.com/product-detail/C52895.html
 C54582899;BAT JST-PH 2P;JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;15;0;0;15;;;J1;;;https://www.lcsc.com/product-detail/C54582899.html
 C7519;USBLC6-2SC6;SOT-23-6;15;0;0;15;;;U11;;;https://www.lcsc.com/product-detail/C7519.html
 C81598;1N4148W;D_SOD-123;15;0;0;15;;;D2;;;https://www.lcsc.com/product-detail/C81598.html
-C8545;2N7002;SOT-23;15;0;0;15;;;Q8;;;https://www.lcsc.com/product-detail/C8545.html
+C8545;2N7002;SOT-23;45;0;0;45;;;Q8, Q11, Q12;;;https://www.lcsc.com/product-detail/C8545.html
 C908265;FS8205A;SOT-23-6;30;0;0;30;;;Q2, Q6;;;https://www.lcsc.com/product-detail/C908265.html
 C919459;TPS61023;SOT-563;15;0;0;15;;;U6;;;https://www.lcsc.com/product-detail/C919459.html
