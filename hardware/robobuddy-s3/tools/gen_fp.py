@@ -109,8 +109,27 @@ def led():
               'LED RGB 1615 common anode', (1.6, 1.5), (3.1, 2.1), ps, s)
 
 
+def tlv757_dyd():
+    """TI DYD0005A, 4228946/C, land pattern and 125 µm stencil.
+    The exposed pad is internally connected to pin 2. Both lands go to GND.
+    """
+    name = 'TI_DYD0005A'
+    pads = []
+    for num, x, y in [('1', -1.2825, -0.95), ('2', -1.2825, 0), ('3', -1.2825, 0.95),
+                      ('4', 1.2825, 0.95), ('5', 1.2825, -0.95), ('2', 0, 0)]:
+        w, h = (0.934, 1.7) if x == 0 else (0.865, 0.6)
+        land = pad(num, x, y, w, h, name=name)
+        land[-2][1] = round(0.05 / min(w, h), 6)
+        pads.append(land)
+    footprint(name, 'TI TLV75733PDYDR, SOT-23-5 with exposed GND pad (DYD0005A)',
+              'TI DYD thermal', (1.6, 2.9), (3.94, 3.42), pads,
+              [(-0.74, -1.55, 0.74, -1.55), (-0.74, 1.55, 0.74, 1.55),
+               (-1.68, -1.55, -1.3, -1.55)])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    tlv757_dyd()
     mic()
     switch()
     buzzer()

@@ -21,7 +21,7 @@ from sexp import Sym, dump, find, find1, parse  # noqa: E402
 KICAD_SYMS = '/usr/share/kicad/symbols'
 PROJECT = 'robobuddy-s3'
 TITLE = 'MF26 RoboBuddy S3'
-REV = '0.1'
+REV = '0.2-Astra'
 PAPER = 'A2'
 OUTDIR = PROJ  # Platinchen setzen das um, siehe gen_sch_platinchen.py
 LIBNAME = 'robobuddy-s3'
@@ -57,7 +57,7 @@ def C(ref, value, a, b, at, fp=C0603, lcsc='', desc=''):
     part(ref, 'Device:C_Small', value, fp, lcsc, {'1': a, '2': b}, at, desc=desc)
 
 
-LCSC = {'100n': 'C14663', '1u': 'C15849', '4.7u': 'C1779', '10u': 'C15850', '22u': 'C45783',
+LCSC = {'22': 'C23345', '100n': 'C14663', '1u': 'C15849', '4.7u': 'C1779', '10u': 'C15850', '22u': 'C45783',
         '220': 'C22962', '1k': 'C21190', '2.2k': 'C4190', '5.1k': 'C23186', '10k': 'C25804',
         '100k': 'C25803', '1M': 'C22935', '100': 'C22775', '750k': 'C23240', '220p': 'C1603'}
 
@@ -84,7 +84,10 @@ part('J1', 'Connector:Conn_01x02_Pin', 'BAT JST-PH 2P', 'Connector_JST:JST_PH_S2
 for ref, y in [('Q1', 10), ('Q7', 20)]:
     part(ref, 'Transistor_FET:AO3401A', 'AO3401A', SOT23, 'C15127',
          {'1': 'Q1_G', '2': 'BAT_CELL', '3': 'J_BATP'}, p(18, y), desc='Verpolschutz, parallel')
-Rv('R1', '10k', 'Q1_G', 'BATN', p(12, 26), 'Gate Verpolschutz')
+Rv('R1', '100k', 'Q1_G', 'BAT_CELL', p(12, 26), 'Q1/Q7 sperren ohne positive Zellspannung')
+part('Q10', 'Transistor_FET:BSS138', 'BSS138', SOT23, 'C52895',
+     {'1': 'J_BATP', '2': 'BATN', '3': 'Q1_G'}, p(26, 19), desc='Gatefreigabe durch positive Zellspannung')
+Rv('R35', '1M', 'J_BATP', 'BATN', p(25, 27), 'Definierter Pegel bei abgezogenem Akku')
 
 part('U2', 'Battery_Management:DW01A', 'DW01A', 'Package_TO_SOT_SMD:SOT-23-6', 'C2927799',
      {'1': 'DW_OD', '2': 'DW_CS', '3': 'DW_OC', '4': None, '5': 'DW_VDD', '6': 'BATN'}, p(14, 40), ty=8.89)
@@ -111,7 +114,7 @@ part('U1', 'Battery_Management:TP4056-42-ESOP8', 'TP4056', 'Package_SO:SOIC-8-1E
      'C16581', {'1': 'GND', '2': 'PROG', '3': 'GND', '4': 'VBUS', '5': 'BAT+', '6': None, '7': 'CHRG_N',
                 '8': 'VBUS', '9': 'GND'}, p(76, 16),
      desc='Einziger Weg von USB in den Akku. TEMP an GND = kein NTC, CE an VCC', ty=15.24)
-Rv('R4', '5.1k', 'PROG', 'GND', p(88, 22), 'Ladestrom 1200 V / 5,1 k = 235 mA')
+Rv('R4', '5.1k', 'PROG', 'GND', p(88, 22), 'Ladestrom 1100 V / 5,1 k = ca. 216 mA (C16581)')
 Cv('C2', '4.7u', 'VBUS', 'GND', p(68, 8))
 Cv('C3', '4.7u', 'BAT+', 'GND', p(90, 8))
 Rv('R5', '1k', 'VBUS', 'LED_A', p(62, 14), 'Lade-LED aus VBUS: leuchtet auch bei Schalter AUS')
@@ -123,12 +126,23 @@ part('J8', 'Connector:USB_C_Receptacle_USB2.0_16P', 'USB-C', 'Connector_USB:USB_
      'C165948', {'A1': 'GND', 'B1': 'GND', 'A12': 'GND', 'B12': 'GND', 'SH': 'GND',
                  'A4': 'VBUS', 'A9': 'VBUS', 'B4': 'VBUS', 'B9': 'VBUS',
                  'A5': 'CC1', 'B5': 'CC2', 'A6': 'USB_DP', 'B6': 'USB_DP', 'A7': 'USB_DN', 'B7': 'USB_DN',
-                 'A8': None, 'B8': None}, p(108, 22), ty=27.94, desc='Laden und Programmieren')
-Rv('R6', '5.1k', 'CC1', 'GND', p(124, 30), 'CC Pull-down, 5 V von jedem Netzteil')
-Rv('R9', '5.1k', 'CC2', 'GND', p(128, 30))
+                 'A8': None, 'B8': None}, p(108, 21), ty=27.94, desc='Laden und Programmieren')
+Rv('R6', '5.1k', 'CC1', 'GND', p(127, 30), 'CC Pull-down, 5 V von jedem Netzteil')
+Rv('R9', '5.1k', 'CC2', 'GND', p(133, 30))
 part('U11', 'Power_Protection:USBLC6-2SC6', 'USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6', 'C7519',
-     {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DN', '4': 'USB_DN', '2': 'GND', '5': 'VBUS'}, p(126, 12),
+     {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DN', '4': 'USB_DN', '2': 'GND', '5': 'VBUS'}, p(130, 16),
      desc='ESD-Schutz D+/D-', ty=8.89)
+
+Rv('R31', '22', 'USB_DN', 'MCU_DN', p(104, 39), 'USB D- am ESP')
+Rv('R32', '22', 'USB_DP', 'MCU_DP', p(117, 39), 'USB D+ am ESP')
+# VBUS sperrt den Boost auch ohne Firmware. Kein 5-V-Pegel am ESP.
+Rv('R33', '1k', 'DRIVE_REQ', 'SERVO_EN', p(102, 48))
+Rv('R34', '100k', 'VBUS', 'GND', p(110, 48))
+for ref, drain, x in [('Q11', 'SERVO_EN', 118), ('Q12', 'USB_N', 130)]:
+    part(ref, 'Transistor_FET:2N7002', '2N7002', SOT23, 'C8545',
+         {'1': 'VBUS', '2': 'GND', '3': drain}, p(x, 48), desc='USB steckt = Drain low')
+Rv('R36', '10k', '3V3', 'USB_N', p(138, 48))
+Rv('R37', '100k', '3V3', 'IR_R', p(141, 65), 'GPIO3 auch bei fehlendem IR-Modul definiert')
 
 # --- Power Path + Ein/Aus -------------------------------------------------
 # Fehler der ersten Charge: CE der LM66100 lag auf GND, damit sperrt sie nicht
@@ -151,9 +165,9 @@ Rv('R7', '1M', 'SW_GATE', 'VSYS_IN', p(60, 70), 'Q5 aus, solange SW1 offen')
 part('SW1', 'Switch:SW_SPDT', 'EIN/AUS', 'Button_Switch_SMD:SW_SPDT_Shouhan_MSK12C02', 'C431540',
      {'1': 'GND', '2': 'SW_GATE', '3': None}, p(58, 88), desc='Schiebeschalter MSK12C02, SMD, Hebel zur Seite')
 Cv('C5', '10u', 'VSYS', 'GND', p(74, 84))
-part('U12', 'Regulator_Linear:TLV75733PDBV', 'TLV75733P', 'Package_TO_SOT_SMD:SOT-23-5', 'C485517',
+part('U12', 'robobuddy-s3:TLV75733PDYD', 'TLV75733PDYDR', 'robobuddy-s3:TI_DYD0005A', 'C22399950',
      {'1': 'VSYS', '2': 'GND', '3': 'VSYS', '4': None, '5': '3V3'}, p(86, 78), ty=7.62,
-     desc='3,3 V, 1 A (ESP-Spitzen + Display + 4 ToF + IR-LEDs ~700 mA)')
+     desc='3,3 V, SOT-23 DYD mit Thermal Pad an GND. Verlustleistung bei USB messen.')
 Cv('C16', '10u', '3V3', 'GND', p(98, 84))
 
 # --- Servo-Schiene 5 V (wie Powerboard) -----------------------------------
@@ -182,16 +196,16 @@ for i, (ref, net, rref) in enumerate([('J2', 'SERVO_L', 'R13'), ('J3', 'SERVO_R'
 ESP = {'1': 'GND', '2': 'GND', '3': '3V3', '4': 'BOOT', '5': 'XSHUT_R', '6': 'SERVO_R', '7': 'IR_R',
        '8': 'BUZZER', '9': 'MIC_CLK', '10': 'MIC_DATA', '11': 'LINE_IR_EN', '12': 'LINE1', '13': 'LINE2',
        '14': 'LINE3', '15': 'I2C_SDA', '16': 'I2C_SCL', '17': 'TFT_SCK', '18': 'TFT_MOSI',
-       '19': 'TFT_DC', '20': 'TFT_CS', '21': 'TFT_RST', '22': 'XSHUT_V', '23': 'USB_DN', '24': 'USB_DP',
-       '25': 'IMU_INT', '26': None, '27': 'XSHUT_U', '28': 'TOF_INT', '29': None, '30': None,
-       '31': 'SERVO_L', '32': 'SERVO_EN', '33': 'XSHUT_L', '34': 'LED_R', '35': 'LED_G', '36': 'LED_B', '37': 'IR_L',
+       '19': 'TFT_DC', '20': 'TFT_CS', '21': 'TFT_RST', '22': 'XSHUT_V', '23': 'MCU_DN', '24': 'MCU_DP',
+       '25': 'IMU_INT', '26': None, '27': 'XSHUT_U', '28': 'TOF_INT', '29': None, '30': 'USB_N',
+       '31': 'SERVO_L', '32': 'DRIVE_REQ', '33': 'XSHUT_L', '34': 'LED_R', '35': 'LED_G', '36': 'LED_B', '37': 'IR_L',
        '38': 'IR_V', '39': 'UART_TX', '40': 'UART_RX', '41': None, '42': 'GND', '43': 'GND', '44': None,
        '45': 'EN'}
 ESP.update({str(n): 'GND' for n in range(46, 66)})
 part('U4', 'RF_Module:ESP32-S3-MINI-1', 'ESP32-S3-MINI-1-N8', 'RF_Module:ESP32-S2-MINI-1', 'C2913206',
      ESP, p(160, 40), ty=33.02, desc='8 MB Flash, kein PSRAM. Antenne an die Platinenkante, darunter kein Kupfer')
-Cv('C17', '10u', '3V3', 'GND', p(126, 44))
-Cv('C18', '100n', '3V3', 'GND', p(130, 44))
+Cv('C17', '10u', '3V3', 'GND', p(150, 12))
+Cv('C18', '100n', '3V3', 'GND', p(156, 12))
 Rv('R12', '10k', '3V3', 'EN', p(126, 56), 'EN Pull-up')
 Cv('C19', '1u', 'EN', 'GND', p(130, 56), 'EN Verzoegerung')
 part('SW2', 'Switch:SW_Push', 'RESET', 'robobuddy-s3:SW_TS-1187A', 'C318884',
@@ -245,14 +259,14 @@ part('Q8', 'Transistor_FET:2N7002', '2N7002', SOT23, 'C8545',
 Rv('R24', '100k', 'LINE_IR_EN', 'GND', p(118, 126), 'IR aus beim Booten')
 
 # --- Summer ---------------------------------------------------------------
-# MLT-5020: Spule 12 Ohm, 2-4 Vpp, max. 100 mA. 10 Ohm in Serie halten ihn
-# an VSYS (3,5-5 V) im Bereich; N-FET statt NPN, der vertraegt den Strom sicher.
-part('R27', 'Device:R_Small', '10', 'Resistor_SMD:R_1206_3216Metric', 'C17903',
-     {'1': 'VSYS', '2': 'BZ_P'}, p(134, 110), desc='Vorwiderstand Summer, 1206 (0,25 W)')
+# Zwei Widerstaende teilen sich die Verlustleistung bei dauerhaftem HIGH.
+for ref, a, b, x in [('R27', 'VSYS', 'BZ_MID', 134), ('R38', 'BZ_MID', 'BZ_P', 140)]:
+    part(ref, 'Device:R_Small', '22', 'Resistor_SMD:R_1206_3216Metric', 'C17958',
+         {'1': a, '2': b}, p(x, 110), desc='Summer, 1206 250 mW, Lautstaerke am Muster pruefen')
 part('BZ1', 'Device:Buzzer', 'MLT-5020', 'robobuddy-s3:Buzzer_MLT-5020', 'C94598',
-     {'1': 'BZ_P', '2': 'BZ_K'}, p(142, 116), desc='Magnetisch, passiv, Resonanz 4 kHz')
+     {'1': 'BZ_P', '2': 'BZ_K'}, p(142, 120), desc='Magnetisch, passiv, Resonanz 4 kHz')
 part('D2', 'Device:D_Small', '1N4148W', 'Diode_SMD:D_SOD-123', 'C81598',
-     {'1': 'BZ_P', '2': 'BZ_K'}, p(150, 116), rot=90, desc='Freilauf')
+     {'1': 'BZ_P', '2': 'BZ_K'}, p(150, 120), rot=90, desc='Freilauf')
 part('Q9', 'Transistor_FET:AO3400A', 'AO3400A', SOT23, 'C20917',
      {'1': 'BZ_G', '2': 'GND', '3': 'BZ_K'}, p(146, 128))
 Rv('R25', '100', 'BUZZER', 'BZ_G', p(136, 128))
@@ -287,10 +301,10 @@ NOTES = [
     (p(2, 32), 'Zellschutz DW01A + 2x FS8205A'),
     (p(28, 4), 'Strom + Spannung: INA226'),
     (p(60, 4), 'Lader TP4056, nur aus VBUS'),
-    (p(100, 4), 'USB-C'),
+    (p(100, 4), 'USB-C + ESD'),
     (p(40, 62), 'Power Path: 2x ideale Diode, dann Ein/Aus, dann 3,3 V'),
     (p(2, 62), 'Servo-Schiene 5 V (TPS61023)'),
-    (p(120, 4), 'ESP32-S3-MINI-1'),
+    (p(146, 4), 'ESP32-S3-MINI-1'),
     (p(186, 4), 'I2C + ToF-Platinchen'),
     (p(2, 104), 'ToF unten'),
     (p(42, 104), 'IMU'),
@@ -418,6 +432,10 @@ def build():
             # vertical part, its labels run up and down: text goes beside it
             inst += [prop('Reference', pt['ref'], (x + 2.54, y - 1.27), justify='left'),
                      prop('Value', pt['value'], (x + 2.54, y + 1.27), justify='left')]
+        elif pt['ref'].startswith(('Q', 'U')) or pt['ref'] == 'J8':
+            side = 6.35 if pt['ref'].startswith('Q') else 5.08
+            inst += [prop('Reference', pt['ref'], (x + side, y - pt['ty']), justify='left'),
+                     prop('Value', pt['value'], (x + side, y + pt['ty']), justify='left')]
         else:
             inst += [prop('Reference', pt['ref'], (x, y - pt['ty'])),
                      prop('Value', pt['value'], (x, y + pt['ty']))]
