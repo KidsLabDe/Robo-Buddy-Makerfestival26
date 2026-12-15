@@ -47,12 +47,23 @@ Der AO3400A ist bei 2,5 V Gate-Spannung spezifiziert (max. 48 mΩ). R4 100 kΩ h
 
 Behoben beim Prüfen: Der ToF-Generator lud über den Suchpfad das ältere `maze.py` des Powerboards ohne Via-Sperre an SMD-Pads. Dadurch lagen elf Vias in Pads. `gen_sch.py` und `gen_lib.py` hängen den Powerboard-Ordner jetzt hinten an.
 
+## 4b · Bestellprüfung im JLC-Viewer (15.12.2026)
+
+Alle drei Platinen sind mit den endgültigen Dateien bei JLC hochgeladen und Teil für Teil im Viewer geprüft. Gefunden und behoben:
+
+- **Liniensensor:** C81632 ist der ITR8307/S17/**TR8**, ein SMD-Teil mit Knickbeinen (2,7 × 3,4 mm, 4,6 mm über die Beinspitzen). Der KiCad-Footprint war für den bedrahteten ITR8307/S17 mit Fräsausschnitt gedacht. Die Beine hätten das Pad nur 0,2 mm überlappt. Neuer Footprint `Everlight_ITR8307_S17_TR8` (gen_fp.py) ohne Ausschnitt, Linienplatine neu erzeugt. Der Sensor steht jetzt 1,5 mm unter der Platine statt im Ausschnitt.
+- **Unterseite:** Für Teile auf der Unterseite braucht JLC den gespiegelten Winkel (180° − KiCad + Korrektur). J9 und Q8 lagen vorher um 180° falsch. `export_jlc.py` rechnet das jetzt.
+- **Neue Korrekturen:** NTD3528-IR-LED 180° (Anode sonst auf dem Kathodenpad), 1×7-Winkelstiftleiste ToF 90°, ITR8307 90°, VL53L4CD 180°, dazu die SOT-23-, DYD-, LGA-, SOT-23-6-, VSSOP- und Steckerkorrekturen und die Steckermitte auf der Pinreihe.
+- **Summer:** Pads nach Datenblatt auf 3,5 mm Mittenabstand, Leiterbahn und Via angepasst.
+
+Im Warenkorb: Hauptplatine 15, ToF 50/45, Linie 15, jeweils mit „Confirm Production file“ und „Confirm Parts Placement“ ohne automatische Freigabe. JLC wartet also auf eure Freigabe der Fertigungsdaten und der Bestückung.
+
 ## 5 · Offen
 
 | Wann | Punkt |
 |---|---|
-| Vor der Bestellung | JLC-Viewer: Drehlage und Polarität von D1 (Kathode = kleines Pad), Q1, U13 und den 1×7-Steckern auf beiden Seiten. Für C7464751 und C2649389 gibt es noch keinen Eintrag in `JLC_ROTATION`. |
-| Vor der Bestellung | Kosten für 5 und 15 Sets im JLC-Warenkorb vergleichen (nach diesem Bericht). |
+| Nach der Bestellung | In Order History > DFM Analysis die Fertigungsdaten und die Bestückung freigeben (läuft nicht automatisch weiter). |
+| Gehäuse | Liniensensor ragt jetzt 1,5 mm unter die Platine, also näher am Boden. Abstand am Muster prüfen. |
 | Gehäuse | Pro ToF-Modul ein drittes Loch für die LED im Oberteil. Druckmodelle sind nicht geändert. |
 | Muster | IR-Reichweite, Winkel, Eigenblendung, Betrieb neben den ToF-Lasern. Touch mit angelöteten Elektroden durch das Oberteil. Einfluss der Touch-Drähte auf WLAN. |
 | Firmware | S3-Testprogramm fehlt (laut Absprache nur Hardware). Startfolge für U13 und GPIO47, RMT für drei TX- und drei RX-Kanäle, Touch-Rohwerte. |

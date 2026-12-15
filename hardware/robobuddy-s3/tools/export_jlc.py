@@ -50,7 +50,27 @@ JLC_ROTATION = {
     'C16581': 270,    # TP4056, ESOP-8
     'C49851': 270,    # INA226, VSSOP-10
     'C91199': 180,    # VL53L0X, ST_VL53L1x footprint (JLC viewer 14 Dec 2026: model pin 1 opposite)
+    # JLC viewer 15 Dec 2026 (S3 Rev 0.3):
+    'C20917': 180,    # AO3400A, SOT-23 (like AO3401A)
+    'C52895': 180,    # BSS138, SOT-23
+    'C8545': 180,     # 2N7002, SOT-23
+    'C22399950': 270, # TLV75733P, DYD (model pins top/bottom)
+    'C2688664': 90,   # MP34DT05TR-A, HCLGA 3x4 (model long side along x)
+    'C2937625': 90,   # 1x3 2.54 header, vertical (model row along x)
+    'C22438073': 90,  # 1x7 1.27 socket, vertical (model row along x)
+    'C22438148': 270, # 1x7 2.54 socket, right angle (model body towards -y at 0)
+    'C7519': 270,     # USBLC6-2SC6, SOT-23-6 (like DW01A)
+    'C2649389': 270,  # PCA9536DGKR, VSSOP-8 (model pins left/right at 0)
+    'C3178291': 180,  # VL53L4CD, ST_VL53L1x footprint (like VL53L0X; U8 on the bottom checked)
+    'C81632': 90,     # ITR8307/S17/TR8 (model leads along x; line board, bottom, checked)
+    'C7464751': 180,  # NTD3528 IR LED: model anode (+, big pad) opposite our pad 2
+    'C22438193': 90,  # 1x7 1.27 header, right angle (ToF J1, bottom: pins off the edge)
 }
+
+# KiCad puts the origin of pin headers and sockets on pin 1, JLC centres its
+# model on the CPL point. For these footprints the CPL gets the centre of the
+# numbered pads instead.
+CENTRE_ON_PADS = ('PinHeader_', 'PinSocket_')
 LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
 
 
@@ -98,7 +118,16 @@ def assembly(name, board):
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         for fp in sorted(parts, key=lambda p: str(p.GetReference())):
             p = fp.GetPosition()
-            rot = (fp.GetOrientationDegrees() + JLC_ROTATION.get(field(fp, 'LCSC'), 0)) % 360
+            if str(fp.GetFPID().GetLibItemName()).startswith(CENTRE_ON_PADS):
+                pads = [q.GetPosition() for q in fp.Pads() if str(q.GetNumber()).isdigit()]
+                p = pcbnew.VECTOR2I(int(sum(q.x for q in pads) / len(pads)), int(sum(q.y for q in pads) / len(pads)))
+            rot = fp.GetOrientationDegrees()
+            if fp.GetLayer() == pcbnew.B_Cu:
+                # KiCad flips bottom footprints left-right and reports 180 for
+                # one that is not turned; JLC wants the angle of the mirrored
+                # part (JLC viewer 15 Dec 2026: J9, Q8, U8, line U1-U3)
+                rot = 180 - rot
+            rot = (rot + JLC_ROTATION.get(field(fp, 'LCSC'), 0)) % 360
             w.writerow([str(fp.GetReference()), f'{pcbnew.ToMM(p.x):.3f}mm', f'{-pcbnew.ToMM(p.y):.3f}mm',
                         'Top' if fp.GetLayer() == pcbnew.F_Cu else 'Bottom', f'{rot:.1f}'])
     return bom, cpl, len(parts), len(groups)

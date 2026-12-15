@@ -16,7 +16,7 @@ sockets on the main board are turned to match (see gen_pcb.py).
 Line board, 26 x 14 mm (mock-up: 10, made longer to the rear for the connector), hangs under the base on two spacers (holes at the
 spacers of the mock-up, CAD (6, 19) and (6, 41)). KiCad X = CAD y - 17,
 KiCad Y = CAD x - 1 (front at the top). Sensors on the bottom, looking at the
-floor (their bodies sit in board cutouts); connector and passives on the top, the cable goes up through the
+floor (ITR8307/S17/TR8, SMD, no cutouts); connector and passives on the top, the cable goes up through the
 cable hole of the base at CAD (6.5, 30).
 """
 import json
@@ -62,7 +62,7 @@ BOARDS = {
         'J1': ('header', 11.3, False, 7.98),
     }, holes=[], text=('ToF', 10.6, 8.2), stitch=[(12.2, 0.8), (8.3, 6.0), (4.0, 0.8)]),
     'linie': dict(size=(26.0, 14.0), parts={
-        # sensors on the bottom, their bodies sit in the cutouts of the footprint
+        # sensors on the bottom, window towards the floor
         'U1': (7.0, 5.0, 0, True), 'U2': (13.0, 5.0, 0, True), 'U3': (19.0, 5.0, 0, True),
         'R1': (2.0, 8.4, 0, False), 'R4': (5.6, 8.4, 0, False), 'C1': (2.0, 10.3, 0, False),
         'R2': (5.6, 10.3, 0, False), 'R5': (2.0, 12.2, 0, False), 'C2': (5.6, 12.2, 0, False),
@@ -111,9 +111,8 @@ def build(name, spec):
     sch = os.path.join(PROJ, name, f'robobuddy-s3-{name}.kicad_sch')
     pcb = os.path.join(PROJ, name, f'robobuddy-s3-{name}.kicad_pcb')
     g.SCH = sch
-    # design rules and net classes of the main board, edge clearance 0.25:
-    # the ITR8307 pads sit 0.3 mm from their own cutout (land pattern of the
-    # footprint); JLC routes edges with 0.2 mm copper clearance
+    # design rules and net classes of the main board, edge clearance 0.25
+    # (JLC routes edges with 0.2 mm copper clearance)
     pro = pcb[:-10] + '.kicad_pro'
     main = json.load(open(os.path.join(PROJ, 'robobuddy-s3.kicad_pro'), encoding='utf-8'))
     mine = json.load(open(pro, encoding='utf-8'))

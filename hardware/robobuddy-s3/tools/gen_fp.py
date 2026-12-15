@@ -80,12 +80,13 @@ def switch():
 
 def buzzer():
     """Huaneng MLT-5020, 5 x 5 x 2 mm magnetic buzzer. Three terminals, 1.5 x 0.8,
-    on the left and right edge, 3.5 span top to bottom; chamfered corner has none.
+    on the left and right edge, 3.5 between terminal centres top to bottom (datasheet
+    bottom view); chamfered corner has none.
     Top view: + bottom left, - bottom right, mechanical pad top left.
     Land: terminal + 0.4 mm outside the body. Pad 1 = + (Device:Buzzer)."""
     n = 'Buzzer_MLT-5020'
-    ps = [pad('1', -1.95, 1.35, 1.9, 1.0, name=n), pad('2', 1.95, 1.35, 1.9, 1.0, name=n),
-          pad('', -1.95, -1.35, 1.9, 1.0, name=n)]
+    ps = [pad('1', -1.95, 1.75, 1.9, 1.0, name=n), pad('2', 1.95, 1.75, 1.9, 1.0, name=n),
+          pad('', -1.95, -1.75, 1.9, 1.0, name=n)]
     s = [(-2.6, -0.65, -2.6, 0.65), (2.6, -0.65, 2.6, 0.65),
          (-0.8, -2.6, 1.6, -2.6), (1.6, -2.6, 2.6, -1.6), (2.6, -1.6, 2.6, -0.65),
          (-0.8, 2.6, 0.8, 2.6), (-3.2, 2.0, -3.2, 2.6)]   # + mark beside pad 1
@@ -140,6 +141,23 @@ def ir_led():
               'LED IR 3528 940nm', (3.5, 2.8), (4.4, 3.5), ps, s)
 
 
+def itr8307_tr8():
+    """Everlight ITR8307/S17/TR8(B) (C81632), SMD gull wing, datasheet
+    DRX-083-215 p. 2: body 2.7 (lead direction) x 3.4, 1.5 high, leads 0.5
+    wide on 1.8 pitch, 4.6 tip to tip. Turned so the leads point along y,
+    pin numbers like KiCad's Everlight_ITR8307 (same symbol): 1 K, 2 A on
+    the left, 3 C, 4 E on the right; LED (1, 2) and transistor (3, 4) are
+    the two windows. No board cutout: the TR8 sits on the board, window
+    away from it. Pads 0.8 x 1.3 from 1.45 to 2.75 (lead 1.35 to 2.3)."""
+    n = 'Everlight_ITR8307_S17_TR8'
+    ps = [pad('1', -0.9, 2.1, 0.8, 1.3, name=n), pad('2', -0.9, -2.1, 0.8, 1.3, name=n),
+          pad('3', 0.9, 2.1, 0.8, 1.3, name=n), pad('4', 0.9, -2.1, 0.8, 1.3, name=n)]
+    s = [(-1.85, -1.2, -1.85, 1.2), (1.85, -1.2, 1.85, 1.2),
+         (-1.85, 1.2, -1.45, 1.2), (-1.3, 3.0, -0.5, 3.0)]   # pin-1 marks at pad 1
+    footprint(n, 'Everlight ITR8307/S17/TR8(B) reflective opto, SMD 3,4x2,7 mm, C81632, '
+              'leads along y, no cutout', 'ITR8307 opto reflective', (3.4, 2.7), (4.2, 6.0), ps, s)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     tlv757_dyd()
@@ -148,6 +166,7 @@ def main():
     buzzer()
     led()
     ir_led()
+    itr8307_tr8()
     shutil.copy(os.path.join(PB, 'powerboard.pretty', 'R_1206_3216Metric_Kelvin.kicad_mod'), OUT)
     print('\n'.join(sorted(os.listdir(OUT))))
 

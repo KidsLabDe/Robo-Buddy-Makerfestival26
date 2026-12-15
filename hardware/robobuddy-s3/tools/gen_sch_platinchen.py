@@ -68,6 +68,7 @@ def tof():
 
 # --- Linien-Platinchen ------------------------------------------------------
 # Haengt unter dem Unterteil vorne, Bauteile zeigen zum Boden (ca. 3 mm Abstand).
+# ITR8307/S17/TR8 (SMD, C81632) liegt normal auf der Unterseite, ohne Ausschnitt.
 # IR-LEDs: 3V3 -> 100 Ohm -> LED -> IR_K, IR_K schaltet Q8 auf der Hauptplatine
 # nach GND (~18 mA je LED). Fototransistor: 47 k nach 3V3, viel Licht (weiss)
 # = niedrige Spannung. 1 nF fuer den ADC.
@@ -75,7 +76,7 @@ def linie():
     for i in range(3):
         n = i + 1
         x = 8 + i * 18
-        g.part(f'U{n}', 'Sensor_Proximity:ITR8307', 'ITR8307', 'OptoDevice:Everlight_ITR8307', 'C81632',
+        g.part(f'U{n}', 'Sensor_Proximity:ITR8307', 'ITR8307', 'robobuddy-s3:Everlight_ITR8307_S17_TR8', 'C81632',
                {'1': 'IR_K', '2': f'LED_A{n}', '3': f'LINE{n}', '4': 'GND'}, g.p(x, 16), ty=7.62,
                desc='ITR8307/S17/TR8, Reflexlichtschranke. 1 K, 2 A, 3 C, 4 E')
         g.Rv(f'R{n}', '100', '3V3', f'LED_A{n}', g.p(x - 4, 6), 'IR-LED ~18 mA')
